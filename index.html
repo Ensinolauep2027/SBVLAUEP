@@ -10,24 +10,27 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
-      --bg: #070d16;
-      --bg-elev: #0e1726;
-      --card: #131f33;
-      --card-2: #182740;
-      --border: #253652;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --adult: #ef4444;
-      --adult-soft: rgba(239, 68, 68, 0.16);
-      --amber: #f59e0b;
-      --peds: #06b6d4;
-      --peds-soft: rgba(6, 182, 212, 0.16);
-      --ok: #22c55e;
-      --ok-soft: rgba(34, 197, 94, 0.16);
+      --bg: #0b1611;
+      --bg-elev: #12221b;
+      --card: #172b22;
+      --card-2: #1e372c;
+      --border: #2c4d3e;
+      --text: #f8fafc;
+      --muted: #b7cbc1;
+      --lauep-green: #146c36;
+      --lauep-wine: #6e0d1d;
+      --lauep-red: #c81d25;
+      --adult: #c81d25;
+      --adult-soft: rgba(200, 29, 37, 0.18);
+      --amber: #d97706;
+      --peds: #1b8a4b;
+      --peds-soft: rgba(27, 138, 75, 0.20);
+      --ok: #1b8a4b;
+      --ok-soft: rgba(27, 138, 75, 0.20);
       --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --accent: var(--adult);
-      --accent-soft: var(--adult-soft);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --accent: var(--lauep-wine);
+      --accent-soft: rgba(110, 13, 29, 0.24);
     }
 
     body[data-mode="peds"] {
@@ -43,7 +46,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top right, #122138 0%, var(--bg) 52%);
+      background: radial-gradient(circle at top right, #183528 0%, var(--bg) 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       min-height: 100dvh;
@@ -185,15 +188,33 @@
     }
 
     .login-logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 118px;
+      height: 118px;
+      border-radius: 22px;
       margin: 0 auto 14px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1.5px solid var(--adult);
+      background: #ffffff;
+      border: 2.5px solid var(--lauep-green);
       display: grid;
       place-items: center;
-      color: var(--adult);
+      padding: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .login-title {
@@ -240,7 +261,7 @@
     }
 
     .input:focus {
-      border-color: var(--adult);
+      border-color: var(--lauep-green);
     }
 
     .toggle-pass {
@@ -887,11 +908,7 @@
     <header class="topbar" id="topbar" style="display:none;">
       <div class="topbar-inner">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
-          </div>
+          <img class="brand-logo-img" src="./assets/lauep-logo.avif" alt="Logo LAUEP" onerror="this.src='./lauep-logo.avif'" />
           <div>
             SBV Pro
             <span class="brand-sub">AHA/AAP 2025 &bull; SAMU 192</span>
@@ -913,11 +930,8 @@
       <section class="screen active" id="screen-login">
         <div class="login-wrap">
           <div class="login-card">
-            <div class="login-logo" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-                <path d="M12 5 9.04 11l6.24 1-2.5 5"/>
-              </svg>
+            <div class="login-logo">
+              <img src="./assets/lauep-logo.avif" alt="Logo LAUEP" onerror="this.src='./lauep-logo.avif'" />
             </div>
             <h1 class="login-title">SBV PRO</h1>
             <p class="login-sub">Suporte Básico de Vida &mdash; Adulto &amp; Pediátrico<br>Diretrizes AHA/AAP 2025 &amp; SAMU 192</p>
