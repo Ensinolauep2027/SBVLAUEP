@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SBV Pro — Adulto &amp; Pediátrico | AHA/AAP 2025 &amp; SAMU 192</title>
+  <title>SBV Pro — LAUEP | Casos Clínicos AHA/AAP 2025 &amp; SAMU 192</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b1611" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,11 +33,6 @@
       --accent-soft: rgba(110, 13, 29, 0.24);
     }
 
-    body[data-mode="peds"] {
-      --accent: var(--peds);
-      --accent-soft: var(--peds-soft);
-    }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
@@ -50,7 +45,7 @@
       line-height: 1.45;
     }
 
-    button, input, select { font: inherit; color: inherit; }
+    button, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
 
     .app-shell { min-height: 100dvh; display: flex; flex-direction: column; }
@@ -89,34 +84,31 @@
     .toggle-pass { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--muted); padding: 6px; font-size: 12px; font-weight: 700; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 13px 18px; font-weight: 700; font-size: 15px; }
     .btn-primary { width: 100%; background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
     .btn-secondary { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-green { background: var(--lauep-green); color: #fff; }
     .login-error { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(200, 29, 37, 0.2); border: 1px solid var(--adult); color: #fecaca; font-size: 13px; font-weight: 600; display: none; }
     .login-foot { margin-top: 20px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
 
-    /* Menu */
+    /* Cases Hub */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
     .section-title { margin: 0 0 6px; font-size: clamp(20px, 3.2vw, 26px); font-weight: 800; }
     .section-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
-    .audience-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-    .aud-btn { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px; text-align: left; }
-    .aud-btn.active-adult { border-color: var(--adult); background: var(--adult-soft); }
-    .aud-btn.active-peds { border-color: var(--peds); background: var(--peds-soft); }
-    .aud-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
-    .aud-name { font-size: clamp(16px, 2.5vw, 20px); font-weight: 800; margin-top: 2px; }
-    .aud-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .mode-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .mode-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
-    .mode-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .mode-badge { display: inline-block; align-self: flex-start; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-    .mode-title { font-size: 17px; font-weight: 800; }
-    .mode-desc { font-size: 13px; color: var(--muted); }
+    .hub-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .hub-actions .btn { flex: 1 1 200px; }
 
-    /* Config */
-    .config-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .chip { background: var(--bg-elev); border: 1.5px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .chip.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .case-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .case-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 18px; text-align: left; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .case-card:hover { border-color: var(--lauep-green); transform: translateY(-2px); }
+    .case-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .case-title { font-size: 17px; font-weight: 800; color: var(--text); }
+    .case-snippet { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .case-cta { font-size: 12px; font-weight: 700; color: #7ee2a8; margin-top: 4px; }
 
     /* Simulation */
     .sim-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -130,6 +122,12 @@
     .stability-bar { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
     .stability-fill { height: 100%; width: 100%; background: var(--ok); transition: width 0.3s ease, background 0.3s ease; }
 
+    .case-banner {
+      background: rgba(110, 13, 29, 0.22); border: 1px solid var(--lauep-wine);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px;
+    }
+    .case-banner strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #fecaca; margin-bottom: 3px; }
+
     .anim-stage { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
     .anim-caption { font-size: 12px; color: var(--muted); }
     .anim-caption strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
@@ -142,7 +140,7 @@
     .anim-slap { animation: slapWave 0.7s infinite ease-in-out; }
 
     .narrative-box { background: var(--bg-elev); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .step-badge { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .step-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #fca5a5; text-transform: uppercase; margin-bottom: 6px; }
     .narrative-text { margin: 0; font-size: 15px; line-height: 1.5; }
 
     .feedback-box { display: none; border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-top: 12px; border: 1px solid transparent; }
@@ -151,7 +149,7 @@
 
     .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .opt-btn { width: 100%; min-height: 58px; background: var(--card-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; text-align: left; display: flex; align-items: center; gap: 12px; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn:hover:not(:disabled) { border-color: var(--lauep-green); background: rgba(20, 108, 54, 0.22); }
     .opt-btn.wrong-picked { border-color: var(--adult); background: rgba(200, 29, 37, 0.16); opacity: 0.85; }
     .opt-btn.correct-picked { border-color: var(--ok); background: var(--ok-soft); }
     .opt-letter { width: 30px; height: 30px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
@@ -190,29 +188,29 @@
     .back-link:hover { color: var(--text); }
 
     @media (min-width: 640px) {
-      .mode-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-grid { grid-template-columns: repeat(2, 1fr); }
       .options-grid { grid-template-columns: repeat(2, 1fr); }
       .status-strip { grid-template-columns: repeat(4, 1fr); }
       .metrics-grid { grid-template-columns: repeat(4, 1fr); }
-      .config-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 1024px) {
       main.container { padding: 24px 20px 44px; }
+      .case-grid { grid-template-columns: repeat(3, 1fr); }
       .sim-layout { grid-template-columns: 1.05fr 1fr; align-items: start; }
       .timeline-grid { grid-template-columns: repeat(2, 1fr); }
       .options-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-mode="adult">
+<body>
   <div class="app-shell">
     <header class="topbar" id="topbar" style="display:none;">
       <div class="topbar-inner">
         <div class="brand">
           <img class="brand-logo-img" src="./assets/lauep-logo.avif" alt="Logo LAUEP" onerror="this.src='./lauep-logo.avif'" />
           <div>
-            SBV Pro
-            <span class="brand-sub">AHA/AAP 2025 &bull; SAMU 192</span>
+            SBV Pro &mdash; LAUEP
+            <span class="brand-sub">Casos Clínicos &bull; AHA/AAP 2025 &amp; SAMU 192</span>
           </div>
         </div>
         <div class="topbar-actions">
@@ -234,7 +232,7 @@
               <img src="./assets/lauep-logo.avif" alt="Logo LAUEP" onerror="this.src='./lauep-logo.avif'" />
             </div>
             <h1 class="login-title">SBV PRO</h1>
-            <p class="login-sub">Suporte Básico de Vida &mdash; Adulto &amp; Pediátrico<br>Protocolos AB (PR) e CABD (PCR) &bull; AHA/AAP 2025 &amp; SAMU 192</p>
+            <p class="login-sub">Simulação por Casos Clínicos &mdash; LAUEP<br>AHA/AAP 2025 &amp; SAMU 192</p>
             <form id="loginForm" onsubmit="handleLogin(event)">
               <div class="field">
                 <label for="loginUser">Login / Usuário</label>
@@ -255,90 +253,29 @@
         </div>
       </section>
 
-      <!-- TELA 1: MENU -->
+      <!-- TELA 1: PAINEL DE CASOS CLÍNICOS (SEM SPOILER DE PROTOCOLO) -->
       <section class="screen" id="screen-menu">
-        <h2 class="section-title">Painel de Treinamento</h2>
-        <p class="section-sub">Selecione o público-alvo e o simulador. Os casos abrem sem informar que a área é segura — avaliar a cena faz parte da conduta.</p>
+        <h2 class="section-title">Atendimento por Caso Clínico</h2>
+        <p class="section-sub">Leia o relato inicial e atenda a ocorrência. Você terá que identificar a segurança da cena, o quadro e o protocolo correto (<strong>AB</strong>, <strong>CABD</strong> ou <strong>OVACE</strong>) antes de avançar.</p>
 
-        <div class="audience-toggle">
-          <button class="aud-btn active-adult" id="audAdult" type="button" onclick="setAudience('adult')">
-            <div class="aud-tag">SAMU 192 &bull; Adultos</div>
-            <div class="aud-name">Adulto</div>
-            <div class="aud-desc">Sinais de puberdade ou mais &bull; AB / CABD &bull; 30:2</div>
-          </button>
-          <button class="aud-btn" id="audPeds" type="button" onclick="setAudience('peds')">
-            <div class="aud-tag">AHA/AAP 2025 &bull; Pediátrico</div>
-            <div class="aud-name">Pediátrico</div>
-            <div class="aud-desc">Lactente (&lt; 1 ano) e Criança &bull; AB / CABD &bull; 30:2 ou 15:2</div>
-          </button>
+        <div class="hub-actions">
+          <button class="btn btn-green" type="button" onclick="startRandomCase()">🎲 Sortear Caso Clínico</button>
+          <button class="btn btn-secondary" type="button" onclick="openGuide()">📘 Guia Rápido (AB / CABD / OVACE)</button>
         </div>
 
-        <div class="mode-grid">
-          <button class="mode-card" type="button" onclick="openConfig('pcr')">
-            <span class="mode-badge">Protocolo CABD</span>
-            <div class="mode-title">Parada Cardiorrespiratória (PCR + DEA)</div>
-            <div class="mode-desc">Caso clínico inicial, 3S, responsividade, SAMU 192, DEA, pulso e sequência CABD fragmentada.</div>
-          </button>
-
-          <button class="mode-card" type="button" onclick="openConfig('pr')">
-            <span class="mode-badge">Protocolo AB</span>
-            <div class="mode-title">Parada Respiratória (PR com pulso)</div>
-            <div class="mode-desc">Caso clínico inicial com pulso presente e apneia/gasping, aplicando o protocolo AB (vias aéreas e ventilação).</div>
-          </button>
-
-          <button class="mode-card" type="button" onclick="openConfig('ovace')">
-            <span class="mode-badge">AHA 2025 &bull; 5+5</span>
-            <div class="mode-title">Simulação OVACE (Engasgo)</div>
-            <div class="mode-desc">3S, gravidade, manobras 5+5 (lactente/criança), Heimlich (adulto) e transição para RCP.</div>
-          </button>
-
-          <button class="mode-card" type="button" onclick="openGuide()">
-            <span class="mode-badge">Consulta rápida</span>
-            <div class="mode-title">Guia Rápido &amp; Tabela Comparativa</div>
-            <div class="mode-desc">Protocolos AB e CABD, técnica de compressão, DEA e tabela Adulto &times; Criança &times; Lactente.</div>
-          </button>
-        </div>
+        <div class="case-grid" id="caseGrid"></div>
       </section>
 
-      <!-- TELA 2: CONFIGURAÇÃO -->
-      <section class="screen" id="screen-config">
-        <button class="back-link" type="button" onclick="showScreen('menu')">&larr; Voltar ao Menu</button>
-        <h2 class="section-title" id="configTitle">Configurar Cenário</h2>
-        <p class="section-sub" id="configSub">Defina os parâmetros do atendimento antes de iniciar.</p>
-
-        <div class="config-grid">
-          <div class="card">
-            <div class="stat-label" id="cfgSubgroupLabel">Faixa etária / Tipo</div>
-            <div class="chip-group" id="cfgSubgroupOptions"></div>
-          </div>
-          <div class="card">
-            <div class="stat-label">Número de socorristas</div>
-            <div class="chip-group" id="cfgRescuerOptions">
-              <button class="chip selected" type="button" onclick="selectRescuers(1, this)">1 Socorrista (30:2)</button>
-              <button class="chip" type="button" onclick="selectRescuers(2, this)">2 Socorristas</button>
-            </div>
-            <p class="aud-desc" id="cfgRescuerHint" style="margin-top:10px;"></p>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:16px;">
-          <div class="stat-label">Caso clínico inicial</div>
-          <p class="narrative-text" id="cfgScenePreview" style="margin-top:8px;"></p>
-        </div>
-
-        <button class="btn btn-primary" type="button" onclick="startSimulation()">Iniciar Atendimento</button>
-      </section>
-
-      <!-- TELA 3: SIMULAÇÃO -->
+      <!-- TELA 2: SIMULAÇÃO -->
       <section class="screen" id="screen-sim">
-        <button class="back-link" type="button" onclick="confirmExitSim()">&larr; Encerrar e voltar ao Menu</button>
+        <button class="back-link" type="button" onclick="confirmExitSim()">&larr; Encerrar e voltar aos Casos</button>
 
         <div class="sim-layout">
           <div class="card">
             <div class="status-strip">
               <div class="stat-pill"><div class="stat-label">Tempo</div><div class="stat-val" id="simTime">00:00</div></div>
               <div class="stat-pill"><div class="stat-label">Passo</div><div class="stat-val" id="simStepNum">1/10</div></div>
-              <div class="stat-pill"><div class="stat-label">Protocolo</div><div class="stat-val" id="simProtoBadge">CABD</div></div>
+              <div class="stat-pill"><div class="stat-label">Protocolo</div><div class="stat-val" id="simProtoBadge">Em triagem</div></div>
               <div class="stat-pill"><div class="stat-label">DEA</div><div class="stat-val" id="simDeaStatus">Pendente</div></div>
             </div>
 
@@ -348,6 +285,11 @@
                 <span id="simStabilityText">100%</span>
               </div>
               <div class="stability-bar"><div class="stability-fill" id="simStabilityFill"></div></div>
+            </div>
+
+            <div class="case-banner">
+              <strong id="simCaseLabel">Caso Clínico</strong>
+              <span id="simCaseContext"></span>
             </div>
 
             <div class="anim-stage">
@@ -378,11 +320,11 @@
         </div>
       </section>
 
-      <!-- TELA 4: GUIA -->
+      <!-- TELA 3: GUIA -->
       <section class="screen" id="screen-guide">
-        <button class="back-link" type="button" onclick="showScreen('menu')">&larr; Voltar ao Menu</button>
+        <button class="back-link" type="button" onclick="showScreen('menu')">&larr; Voltar aos Casos</button>
         <h2 class="section-title">Guia Rápido &amp; Algoritmos</h2>
-        <p class="section-sub">Referências: Protocolos AB (Parada Respiratória) e CABD (PCR) — AHA/AAP 2025 &amp; SAMU 192.</p>
+        <p class="section-sub">Referências: Protocolos AB (Parada Respiratória), CABD (PCR) e OVACE — AHA/AAP 2025 &amp; SAMU 192.</p>
         <div class="tabs" id="guideTabs">
           <button class="tab-btn active" type="button" onclick="renderGuide('adult', this)">Adulto (SAMU 192)</button>
           <button class="tab-btn" type="button" onclick="renderGuide('child', this)">Criança (1a–puberdade)</button>
@@ -393,10 +335,10 @@
         <div class="card" id="guideContent"></div>
       </section>
 
-      <!-- TELA 5: DEBRIEFING -->
+      <!-- TELA 4: DEBRIEFING -->
       <section class="screen" id="screen-debrief">
         <h2 class="section-title">Retorno do Atendimento</h2>
-        <p class="section-sub">Confira os erros cometidos e a correção protocolar de cada passo para fixação.</p>
+        <p class="section-sub" id="dbSubtitle">Confira os erros cometidos e a correção protocolar de cada passo.</p>
 
         <div class="metrics-grid">
           <div class="card"><div class="stat-label">Precisão (1ª tentativa)</div><div class="stat-val" style="font-size:24px;" id="dbScore">0%</div></div>
@@ -409,8 +351,9 @@
         <div class="timeline-grid" id="dbTimeline"></div>
 
         <div class="row-actions">
-          <button class="btn btn-primary" type="button" onclick="openConfig(state.simType)">Refazer Simulação</button>
-          <button class="btn btn-secondary" type="button" onclick="showScreen('menu')">Voltar ao Menu</button>
+          <button class="btn btn-primary" type="button" onclick="startCase(state.activeCaseId)">Refazer Este Caso</button>
+          <button class="btn btn-green" type="button" onclick="startRandomCase()">Sortear Outro Caso</button>
+          <button class="btn btn-secondary" type="button" onclick="showScreen('menu')">Voltar aos Casos</button>
         </div>
       </section>
     </main>
@@ -420,9 +363,74 @@
     const AUTH_USER = "Lauep2027";
     const AUTH_PASS = "Lauep123";
 
+    // BANCO DE CASOS CLÍNICOS (SEM SPOILER DE PROTOCOLO OU FAIXA NA TELA INICIAL)
+    const CLINICAL_CASES = [
+      {
+        id: "caso_avenida",
+        label: "Ocorrência 01",
+        title: "Queda súbita em avenida movimentada",
+        context: "Homem de 58 anos colapsa subitamente próximo ao meio-fio de uma avenida movimentada e permanece imóvel ao chão. Você e um colega passam pelo local.",
+        audience: "adult",
+        simType: "pcr",
+        subgroup: "witnessed",
+        rescuers: 1
+      },
+      {
+        id: "caso_restaurante",
+        label: "Ocorrência 02",
+        title: "Aflição na praça de alimentação",
+        context: "Em uma praça de alimentação, mulher de 52 anos leva as mãos ao pescoço logo após ingerir alimento, não consegue falar nem tossir e apresenta cianose labial.",
+        audience: "adult",
+        simType: "ovace",
+        subgroup: "severe",
+        rescuers: 1
+      },
+      {
+        id: "caso_sedativos",
+        label: "Ocorrência 03",
+        title: "Desacordado em sala fechada",
+        context: "Homem de 32 anos é encontrado desacordado em uma sala fechada após possível intoxicação por sedativos. Está pálido, com lábios arroxeados e sem movimentos respiratórios aparentes.",
+        audience: "adult",
+        simType: "pr",
+        subgroup: "overdose",
+        rescuers: 1
+      },
+      {
+        id: "caso_lactente_alimento",
+        label: "Ocorrência 04",
+        title: "Silêncio súbito durante a alimentação",
+        context: "Lactente de 8 meses engasga durante a alimentação em casa: fica silencioso, não consegue chorar, apresenta tosse fraca e cianose progressiva.",
+        audience: "peds",
+        simType: "ovace",
+        subgroup: "infant",
+        rescuers: 1
+      },
+      {
+        id: "caso_quadra",
+        label: "Ocorrência 05",
+        title: "Colapso na quadra da escola",
+        context: "Criança de 6 anos desmaia durante atividade na quadra da escola e permanece caída sem responder. Você está com mais um socorrista treinado.",
+        audience: "peds",
+        simType: "pcr",
+        subgroup: "child",
+        rescuers: 2
+      },
+      {
+        id: "caso_piscina",
+        label: "Ocorrência 06",
+        title: "Retirada da piscina rasa",
+        context: "Criança de 4 anos fica inconsciente após afogamento rápido em piscina rasa; ao ser retirada da borda, não ventila adequadamente.",
+        audience: "peds",
+        simType: "pr",
+        subgroup: "child",
+        rescuers: 1
+      }
+    ];
+
     const state = {
+      activeCaseId: null,
       audience: "adult",
-      simType: "pcr", // 'pcr' | 'pr' | 'ovace'
+      simType: "pcr",
       subgroup: "witnessed",
       rescuers: 1,
       soundOn: true,
@@ -492,6 +500,7 @@
         sessionStorage.setItem("sbv_auth", "1");
         document.getElementById("topbar").style.display = "block";
         sndOk();
+        renderCaseGrid();
         showScreen("menu");
       } else {
         err.style.display = "block";
@@ -513,128 +522,21 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setAudience(aud) {
-      state.audience = aud;
-      document.body.dataset.mode = aud;
-      document.getElementById("audAdult").classList.toggle("active-adult", aud === "adult");
-      document.getElementById("audPeds").classList.toggle("active-peds", aud === "peds");
-      playTone(aud === "adult" ? 660 : 880, 0.06, "triangle", 0.75);
+    function renderCaseGrid() {
+      const grid = document.getElementById("caseGrid");
+      grid.innerHTML = CLINICAL_CASES.map(c => `
+        <button class="case-card" type="button" onclick="startCase('${c.id}')">
+          <span class="case-num">${c.label}</span>
+          <div class="case-title">${c.title}</div>
+          <div class="case-snippet">${c.context}</div>
+          <span class="case-cta">Iniciar atendimento &rarr;</span>
+        </button>
+      `).join("");
     }
 
-    function openConfig(type) {
-      state.simType = type;
-      const subWrap = document.getElementById("cfgSubgroupOptions");
-      const subLabel = document.getElementById("cfgSubgroupLabel");
-      subWrap.innerHTML = "";
-
-      if (state.audience === "adult") {
-        document.getElementById("configTitle").textContent =
-          type === "pcr" ? "PCR Adulto — Protocolo CABD (SAMU 192)"
-          : type === "pr" ? "Parada Respiratória Adulto — Protocolo AB (SAMU 192)"
-          : "OVACE Adulto (SAMU 192)";
-        document.getElementById("configSub").textContent =
-          type === "pcr" ? "Passos fragmentados — CABD (BC5/BC9)."
-          : type === "pr" ? "Passos fragmentados — AB (vias aéreas e boa ventilação com pulso presente)."
-          : "Passos fragmentados — Protocolo BC3.";
-        if (type === "pcr") {
-          subLabel.textContent = "Tipo de ocorrência";
-          state.subgroup = "witnessed";
-          subWrap.innerHTML = `
-            <button class="chip selected" type="button" onclick="selectSubgroup('witnessed', this)">PCR testemunhada</button>
-            <button class="chip" type="button" onclick="selectSubgroup('unwitnessed', this)">Não testemunhada</button>
-          `;
-        } else if (type === "pr") {
-          subLabel.textContent = "Causa provável";
-          state.subgroup = "overdose";
-          subWrap.innerHTML = `
-            <button class="chip selected" type="button" onclick="selectSubgroup('overdose', this)">Intoxicação / depressão respiratória</button>
-            <button class="chip" type="button" onclick="selectSubgroup('apnea', this)">Apneia pós-convulsão</button>
-          `;
-        } else {
-          subLabel.textContent = "Gravidade inicial";
-          state.subgroup = "severe";
-          subWrap.innerHTML = `
-            <button class="chip selected" type="button" onclick="selectSubgroup('severe', this)">Obstrução grave</button>
-            <button class="chip" type="button" onclick="selectSubgroup('mild', this)">Obstrução leve</button>
-          `;
-        }
-      } else {
-        document.getElementById("configTitle").textContent =
-          type === "pcr" ? "PCR Pediátrica — Protocolo CABD (AHA/AAP 2025)"
-          : type === "pr" ? "Parada Respiratória Pediátrica — Protocolo AB (AHA/AAP 2025)"
-          : "OVACE Pediátrico (AHA/AAP 2025)";
-        document.getElementById("configSub").textContent =
-          type === "pcr" ? "Passos fragmentados — CABD (sem técnica de 2 dedos em lactentes)."
-          : type === "pr" ? "Passos fragmentados — AB (pulso presente com ventilação de resgate a cada 2–3 s)."
-          : "Passos fragmentados — 5+5 no OVACE grave.";
-        subLabel.textContent = "Faixa etária pediátrica";
-        state.subgroup = "infant";
-        subWrap.innerHTML = `
-          <button class="chip selected" type="button" onclick="selectSubgroup('infant', this)">Lactente (&lt; 1 ano)</button>
-          <button class="chip" type="button" onclick="selectSubgroup('child', this)">Criança (1a até puberdade)</button>
-        `;
-      }
-
-      state.rescuers = 1;
-      const resBtns = document.querySelectorAll("#cfgRescuerOptions .chip");
-      resBtns[0].classList.add("selected");
-      resBtns[1].classList.remove("selected");
-      updateConfigPreview();
-      showScreen("config");
-    }
-
-    function selectSubgroup(val, el) {
-      state.subgroup = val;
-      document.querySelectorAll("#cfgSubgroupOptions .chip").forEach(c => c.classList.remove("selected"));
-      el.classList.add("selected");
-      updateConfigPreview();
-    }
-
-    function selectRescuers(num, el) {
-      state.rescuers = num;
-      document.querySelectorAll("#cfgRescuerOptions .chip").forEach(c => c.classList.remove("selected"));
-      el.classList.add("selected");
-      updateConfigPreview();
-    }
-
-    function updateConfigPreview() {
-      const hint = document.getElementById("cfgRescuerHint");
-      const prev = document.getElementById("cfgScenePreview");
-      hint.textContent = state.audience === "peds"
-        ? (state.rescuers === 2 ? "2 socorristas em pediatria: relação 15:2." : "1 socorrista em pediatria: relação 30:2.")
-        : "Em adultos, a relação é 30:2 com 1 ou 2 socorristas.";
-
-      if (state.simType === "pcr") {
-        if (state.audience === "adult") {
-          prev.textContent = state.subgroup === "witnessed"
-            ? "Homem de 58 anos colapsa subitamente próximo ao meio-fio de uma avenida movimentada e permanece imóvel ao chão. Você está passando pelo local."
-            : "Mulher de 64 anos é encontrada caída no estacionamento de um supermercado, aparentemente há alguns minutos. Não há relato do momento exato da queda.";
-        } else {
-          prev.textContent = state.subgroup === "infant"
-            ? "Lactente de 7 meses é encontrado imóvel no quarto, sem responder ao chamado dos pais, ao lado de brinquedos pequenos."
-            : "Criança de 6 anos desmaia durante atividade na quadra da escola e permanece caída sem responder.";
-        }
-      } else if (state.simType === "pr") {
-        if (state.audience === "adult") {
-          prev.textContent = state.subgroup === "overdose"
-            ? "Homem de 32 anos é encontrado desacordado em uma sala fechada após possível intoxicação por sedativos. Está pálido e com lábios arroxeados."
-            : "Mulher de 27 anos cessa uma crise convulsiva em um corredor de shopping e permanece inconsciente, sem movimentos respiratórios aparentes.";
-        } else {
-          prev.textContent = state.subgroup === "infant"
-            ? "Lactente de 5 meses apresenta episódio súbito de apneia no berço, com cianose perioral, porém os pais relatam perceber batimentos fortes no braço."
-            : "Criança de 4 anos fica inconsciente após afogamento rápido em piscina rasa; ao ser retirada, não ventila adequadamente.";
-        }
-      } else {
-        if (state.audience === "adult") {
-          prev.textContent = state.subgroup === "mild"
-            ? "Em um restaurante, homem de 45 anos engasga com um pedaço de carne, fica agitado e passa a tossir com força, conseguindo emitir sons."
-            : "Em uma praça de alimentação, mulher de 52 anos leva as mãos ao pescoço após ingerir alimento, não consegue falar nem tossir e apresenta cianose labial.";
-        } else {
-          prev.textContent = state.subgroup === "infant"
-            ? "Lactente de 8 meses engasga durante a alimentação: fica silencioso, não consegue chorar e apresenta cianose progressiva."
-            : "Criança de 4 anos engasga com pedaço de alimento na mesa: silêncio súbito, olhos arregalados e incapacidade de falar.";
-        }
-      }
+    function startRandomCase() {
+      const pick = CLINICAL_CASES[Math.floor(Math.random() * CLINICAL_CASES.length)];
+      startCase(pick.id);
     }
 
     function animSvg(kind) {
@@ -672,13 +574,52 @@
       const isInfant = state.subgroup === "infant";
       const ratioCorrect = isPeds && state.rescuers === 2 ? "15:2" : "30:2";
 
+      // Passo de triagem inicial comum para direcionar o raciocínio clínico
+      const triageStep = {
+        badge: "Triagem inicial • Qual é a conduta/protocolo?",
+        proto: "Em triagem",
+        dea: "Pendente",
+        anim: "check",
+        animTitle: "Identificação do caso",
+        animDesc: "Direcione para SBV Adulto, Pediátrico ou OVACE.",
+        text: "Com base no relato inicial do caso clínico, para qual atendimento você deve direcionar este caso?",
+        correction: state.simType === "ovace"
+          ? `OVACE (Engasgo) ${isPeds ? (isInfant ? "em lactente (< 1 ano)" : "em criança") : "em adulto"}.`
+          : state.simType === "pr"
+            ? `Parada Respiratória (Protocolo AB) ${isPeds ? "pediátrica" : "no adulto"}.`
+            : `Parada Cardiorrespiratória (Protocolo CABD) ${isPeds ? "pediátrica" : "no adulto"}.`,
+        options: [
+          {
+            text: "SBV Adulto — Parada Cardiorrespiratória (CABD)",
+            ok: !isPeds && state.simType === "pcr",
+            fb: !isPeds && state.simType === "pcr" ? "Direcionamento correto!" : "Releia a idade e os sinais descritos no caso clínico."
+          },
+          {
+            text: "SBV Adulto — Parada Respiratória (AB)",
+            ok: !isPeds && state.simType === "pr",
+            fb: !isPeds && state.simType === "pr" ? "Direcionamento correto!" : "Verifique se há indício de pulso/apneia ou outra faixa etária."
+          },
+          {
+            text: "SBV Pediátrico (PR ou PCR)",
+            ok: isPeds && state.simType !== "ovace",
+            fb: isPeds && state.simType !== "ovace" ? "Direcionamento correto!" : "Atenção à faixa etária e à suspeita de engasgo."
+          },
+          {
+            text: `OVACE / Engasgo (${isPeds ? "Pediátrico" : "Adulto"})`,
+            ok: state.simType === "ovace",
+            fb: state.simType === "ovace" ? "Direcionamento correto!" : "Não há relato de corpo estranho/sinal de engasgo neste caso."
+          }
+        ]
+      };
+
       // ================= PARADA RESPIRATÓRIA — PROTOCOLO AB =================
       if (state.simType === "pr") {
         return [
+          triageStep,
           {
-            badge: "Passo 1/8 • Segurança (3S)", proto: "AB", dea: "Pendente",
-            anim: "check", animTitle: "Segurança da cena e EPI", animDesc: "Avalie antes de tocar no paciente.",
-            text: "Você se aproxima do caso clínico descrito. Qual é a primeira ação obrigatória?",
+            badge: "Segurança (3S)", proto: "AB", dea: "Pendente",
+            anim: "check", animTitle: "Segurança da cena e EPI", animDesc: "Não presuma que o local é seguro.",
+            text: "Antes de tocar no paciente, qual é a primeira ação obrigatória?",
             correction: "Garantir os 3S: segurança da cena, segurança do paciente e biossegurança (EPIs).",
             options: [
               { text: "Avaliar segurança da cena, do paciente e EPIs (3S)", ok: true, fb: "Correto!" },
@@ -688,9 +629,9 @@
             ]
           },
           {
-            badge: "Passo 2/8 • Responsividade", proto: "AB", dea: "Pendente",
+            badge: "Responsividade", proto: "AB", dea: "Pendente",
             anim: "check", animTitle: "Estímulo tátil e verbal", animDesc: isPeds && isInfant ? "Sola dos pés e voz." : "Ombros e voz.",
-            text: "Agora que você garantiu a segurança da cena, como testar a responsividade?",
+            text: "Cena segura. Como testar a responsividade?",
             correction: isPeds && isInfant ? "Estimular a sola dos pés e chamar em voz alta." : "Tocar os ombros e chamar em voz alta.",
             options: isPeds && isInfant ? [
               { text: "Estimular a sola dos pés e chamar em voz alta", ok: true, fb: "Correto!" },
@@ -705,8 +646,8 @@
             ]
           },
           {
-            badge: "Passo 3/8 • Acionar SAMU 192", proto: "AB", dea: "Pendente",
-            anim: "check", animTitle: "Chamado de emergência", animDesc: "Acione 192 imediatamente.",
+            badge: "Acionar SAMU 192", proto: "AB", dea: "Pendente",
+            anim: "check", animTitle: "Chamado de emergência", animDesc: "Acione o 192 imediatamente.",
             text: "Paciente arresponsivo. Qual é a conduta de acionamento?",
             correction: "Acionar o SAMU 192 / Regulação Médica e solicitar apoio.",
             options: [
@@ -717,38 +658,22 @@
             ]
           },
           {
-            badge: "Passo 4/8 • Respiração e Pulso", proto: "AB", dea: "Pendente",
-            anim: "check", animTitle: "Diagnóstico diferencial", animDesc: "Apneia/gasping COM pulso = Protocolo AB.",
-            text: `Você avalia em até 10 segundos: ${isPeds && isInfant ? "pulso braquial" : "pulso carotídeo"} PRESENTE, mas sem respiração normal (apneia/gasping). Qual quadro e protocolo se aplicam?`,
-            correction: "Parada respiratória (com pulso): aplicar o protocolo AB (Abertura de vias aéreas + Boa ventilação).",
-            options: [
-              { text: "Parada respiratória — aplicar protocolo AB", ok: true, fb: "Correto!" },
-              { text: "PCR — iniciar compressões torácicas (CABD)", ok: false, fb: "Há pulso presente! Não é PCR." },
-              { text: "OVACE leve — incentivar tosse", ok: false, fb: "O paciente está inconsciente." },
-              { text: "Indicação imediata de choque do DEA", ok: false, fb: "Com pulso presente não se indica choque." }
-            ]
-          },
-          {
-            badge: "Passo 5/8 • Protocolo AB (A)", proto: "AB", dea: "Standby",
+            badge: "Protocolo AB (A)", proto: "AB", dea: "Standby",
             anim: "check", animTitle: "A — Via Aérea", animDesc: "Incline a cabeça e eleve o queixo.",
-            text: "No protocolo AB, o que significa e como executar a etapa A (Abertura das vias aéreas)?",
-            correction: "A = Abertura das vias aéreas (inclinação da cabeça e elevação do queixo; ou tração da mandíbula se suspeita de trauma).",
+            text: `Pulso central presente (${isPeds && isInfant ? "braquial" : "carotídeo"}), sem respiração normal. O que executar na etapa A do protocolo AB?`,
+            correction: "A = Abertura das vias aéreas (inclinação da cabeça e elevação do queixo; ou tração da mandíbula se trauma).",
             options: [
               { text: "Abertura das vias aéreas (inclinação da cabeça + elevação do queixo)", ok: true, fb: "Correto!" },
-              { text: "Aplicar choque do DEA", ok: false, fb: "D é desfibrilação no CABD." },
-              { text: "Administrar compressões torácicas", ok: false, fb: "C é compressão no CABD." },
+              { text: "Aplicar choque do DEA", ok: false, fb: "Com pulso não se indica choque." },
+              { text: "Administrar compressões torácicas", ok: false, fb: "Há pulso presente." },
               { text: "Fazer varredura digital às cegas", ok: false, fb: "Contraindicado." }
             ]
           },
           {
-            badge: "Passo 6/8 • Protocolo AB (B)", proto: "AB", dea: "Standby",
+            badge: "Protocolo AB (B)", proto: "AB", dea: "Standby",
             anim: "cpr", animTitle: "B — Boa Ventilação", animDesc: isPeds ? "1 ventilação a cada 2–3 s." : "1 ventilação a cada 5–6 s.",
-            text: isPeds
-              ? "Na etapa B (Boa ventilação de resgate) em pediatria, qual a frequência correta?"
-              : "Na etapa B (Boa ventilação de resgate) no adulto (SAMU 192), qual a frequência correta?",
-            correction: isPeds
-              ? "1 ventilação a cada 2 a 3 segundos (20 a 30 ventilações/min) — AHA/AAP 2025."
-              : "1 ventilação a cada 5 a 6 segundos (10 a 12 ventilações/min) — SAMU 192.",
+            text: isPeds ? "Na etapa B em pediatria, qual a frequência correta?" : "Na etapa B no adulto (SAMU 192), qual a frequência correta?",
+            correction: isPeds ? "1 ventilação a cada 2 a 3 segundos (20–30/min) — AHA/AAP 2025." : "1 ventilação a cada 5 a 6 segundos (10–12/min) — SAMU 192.",
             options: isPeds ? [
               { text: "1 ventilação a cada 2–3 s (20–30/min)", ok: true, fb: "Correto!" },
               { text: "1 ventilação a cada 10 s (6/min)", ok: false, fb: "Frequência insuficiente." },
@@ -762,24 +687,12 @@
             ]
           },
           {
-            badge: "Passo 7/8 • Reavaliação do pulso", proto: "AB", dea: "Standby",
-            anim: "check", animTitle: "Reavaliar a cada 2 minutos", animDesc: "Vigie evolução para PCR.",
-            text: "Durante as ventilações de resgate, com que frequência você deve reavaliar o pulso central?",
-            correction: "Reavaliar o pulso central a cada 2 minutos (em até 10 segundos).",
+            badge: "Reavaliação e mudança para CABD", proto: "AB → CABD", dea: "Solicitar",
+            anim: "aed", animTitle: "Se perder o pulso", animDesc: "Reavalie a cada 2 min.",
+            text: "Na reavaliação de pulso após 2 minutos, o paciente PERDEU o pulso. Qual protocolo assumir?",
+            correction: "Perda de pulso = PCR: iniciar imediatamente o protocolo CABD (compressões + DEA).",
             options: [
-              { text: "A cada 2 minutos (máx. 10 segundos)", ok: true, fb: "Correto!" },
-              { text: "A cada 10 minutos", ok: false, fb: "Intervalo longo demais." },
-              { text: "Não é necessário reavaliar", ok: false, fb: "A PR pode evoluir para PCR." },
-              { text: "A cada 10 segundos continuamente", ok: false, fb: "Interrompe as ventilações." }
-            ]
-          },
-          {
-            badge: "Passo 8/8 • Mudança para CABD", proto: "AB → CABD", dea: "Solicitar",
-            anim: "aed", animTitle: "Se perder o pulso", animDesc: "Mude imediatamente para CABD.",
-            text: "Na reavaliação de 2 minutos, o paciente PERDEU o pulso. Qual protocolo assumir imediatamente?",
-            correction: "Perda de pulso = PCR: iniciar imediatamente o protocolo CABD (compressões, via aérea, boa ventilação e DEA).",
-            options: [
-              { text: "Iniciar protocolo CABD (compressões + DEA)", ok: true, fb: "Correto! Protocolo concluído." },
+              { text: "Iniciar protocolo CABD (compressões + DEA)", ok: true, fb: "Correto! Caso concluído." },
               { text: "Continuar apenas com ventilações (AB)", ok: false, fb: "Sem pulso é obrigatório comprimir." },
               { text: "Aguardar mais 2 minutos", ok: false, fb: "Atraso crítico." },
               { text: "Colocar em decúbito lateral", ok: false, fb: "Inadequado na PCR." }
@@ -791,63 +704,12 @@
       // ================= OVACE =================
       if (state.simType === "ovace") {
         if (!isPeds) {
-          if (state.subgroup === "mild") {
-            return [
-              {
-                badge: "Passo 1/4 • Segurança (3S)", proto: "OVACE", dea: "Não indicado",
-                anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Avalie antes de se aproximar.",
-                text: "Ao notar o cliente engasgado no restaurante, qual é a primeira etapa obrigatória?",
-                correction: "Avaliar os 3S: segurança da cena, segurança do paciente e biossegurança (EPIs).",
-                options: [
-                  { text: "Avaliar segurança da cena e usar EPIs (3S)", ok: true, fb: "Correto!" },
-                  { text: "Aplicar Heimlich imediatamente", ok: false, fb: "Primeiro garanta segurança e avalie a gravidade." },
-                  { text: "Fazer varredura digital às cegas", ok: false, fb: "Nunca faça varredura às cegas." },
-                  { text: "Iniciar compressões torácicas", ok: false, fb: "Sem indicação." }
-                ]
-              },
-              {
-                badge: "Passo 2/4 • Gravidade", proto: "OVACE", dea: "Não indicado",
-                anim: "check", animTitle: "Avaliação da tosse", animDesc: "Paciente fala e tosse vigorosamente.",
-                text: "O homem tosse com força e consegue emitir sons. Como classificar?",
-                correction: "Obstrução leve: mantém troca aérea e tosse eficaz (SAMU 192 — BC3).",
-                options: [
-                  { text: "Obstrução leve (tosse eficaz)", ok: true, fb: "Correto!" },
-                  { text: "Obstrução grave com PCR imediata", ok: false, fb: "Há emissão de som e tosse forte." },
-                  { text: "Parada respiratória (protocolo AB)", ok: false, fb: "Está responsivo e tossindo." },
-                  { text: "Indicação de DEA imediato", ok: false, fb: "Não há PCR." }
-                ]
-              },
-              {
-                badge: "Passo 3/4 • Conduta inicial", proto: "OVACE", dea: "Não indicado",
-                anim: "check", animTitle: "Estímulo à tosse", animDesc: "Não interfira na tosse eficaz.",
-                text: "Qual é a conduta imediata na obstrução leve?",
-                correction: "Incentivar tosse vigorosa, acalmar e observar continuamente possível piora (BC3).",
-                options: [
-                  { text: "Incentivar tosse vigorosa e monitorar", ok: true, fb: "Correto!" },
-                  { text: "Aplicar manobra de Heimlich", ok: false, fb: "Não aplique na obstrução leve." },
-                  { text: "Fazer varredura digital às cegas", ok: false, fb: "Contraindicado." },
-                  { text: "Oferecer água em grande volume", ok: false, fb: "Evite líquidos durante o engasgo." }
-                ]
-              },
-              {
-                badge: "Passo 4/4 • Reavaliação", proto: "OVACE", dea: "Concluído",
-                anim: "check", animTitle: "Registro e regulação", animDesc: "Comunique dados se necessário.",
-                text: "Após expelir o alimento, qual é o passo final?",
-                correction: "Reavaliar respiração/sinais vitais e orientar/passar dados à Regulação Médica.",
-                options: [
-                  { text: "Reavaliar respiração e passar dados se necessário", ok: true, fb: "Correto!" },
-                  { text: "Iniciar 30 compressões preventivas", ok: false, fb: "Sem indicação." },
-                  { text: "Aplicar choque do DEA", ok: false, fb: "Sem indicação." },
-                  { text: "Liberar sem checar sinais", ok: false, fb: "Sempre reavalie." }
-                ]
-              }
-            ];
-          }
           return [
+            triageStep,
             {
-              badge: "Passo 1/5 • Segurança (3S)", proto: "OVACE", dea: "Pendente",
+              badge: "Segurança (3S)", proto: "OVACE", dea: "Pendente",
               anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Protocolo SAMU 192.",
-              text: "Antes de abordar a mulher com sinais de engasgo na praça de alimentação, o que garantir?",
+              text: "Antes de abordar a vítima com sinais de engasgo, o que garantir?",
               correction: "Avaliar os 3S: segurança da cena, segurança do paciente e biossegurança (EPIs).",
               options: [
                 { text: "Segurança da cena, do paciente e EPIs (3S)", ok: true, fb: "Correto!" },
@@ -857,9 +719,9 @@
               ]
             },
             {
-              badge: "Passo 2/5 • Manobra inicial", proto: "OVACE", dea: "Acionar 192",
+              badge: "Manobra inicial", proto: "OVACE", dea: "Acionar 192",
               anim: "choke", animTitle: "Engasgo grave no adulto", animDesc: "Tosse silenciosa e cianose.",
-              text: "Adulto consciente com obstrução grave (não fala). Qual manobra executar primeiro?",
+              text: "Adulto consciente com obstrução grave (não fala). Qual manobra executar?",
               correction: "Manobra de Heimlich (compressões abdominais rápidas em 'J'; esterno em gestantes/obesos).",
               options: [
                 { text: "Manobra de Heimlich (compressões abdominais em 'J')", ok: true, fb: "Correto!" },
@@ -869,19 +731,7 @@
               ]
             },
             {
-              badge: "Passo 3/5 • Acionamento", proto: "OVACE", dea: "A caminho",
-              anim: "aed", animTitle: "SAMU 192 e DEA", animDesc: "Garanta suporte avançado.",
-              text: "Enquanto mantém o atendimento, o que providenciar?",
-              correction: "Acionar o SAMU 192 e solicitar DEA/suporte avançado.",
-              options: [
-                { text: "Acionar SAMU 192 e solicitar DEA", ok: true, fb: "Correto!" },
-                { text: "Aguardar 5 minutos antes de ligar", ok: false, fb: "Atraso crítico." },
-                { text: "Transportar no colo sem avisar", ok: false, fb: "Acione a Regulação." },
-                { text: "Desligar o celular", ok: false, fb: "Mantenha contato." }
-              ]
-            },
-            {
-              badge: "Passo 4/5 • Transição CABD", proto: "CABD", dea: "Preparar RCP",
+              badge: "Transição CABD", proto: "CABD", dea: "Solicitar DEA",
               anim: "cpr", animTitle: "Perda de consciência", animDesc: "Superfície rígida e compressões.",
               text: "A paciente perdeu a consciência! Qual é o próximo passo?",
               correction: "Posicionar em decúbito dorsal em superfície rígida e iniciar protocolo CABD pelas compressões.",
@@ -893,12 +743,12 @@
               ]
             },
             {
-              badge: "Passo 5/5 • Via aérea (CABD)", proto: "CABD", dea: "Disponível",
+              badge: "Via aérea (CABD)", proto: "CABD", dea: "Disponível",
               anim: "check", animTitle: "Inspeção oral", animDesc: "Apenas objeto visível.",
               text: "Antes de aplicar as 2 ventilações do ciclo 30:2, o que fazer na boca?",
               correction: "Inspecionar a cavidade oral e remover apenas se houver corpo estranho visível.",
               options: [
-                { text: "Remover apenas se o objeto estiver visível", ok: true, fb: "Correto!" },
+                { text: "Remover apenas se o objeto estiver visível", ok: true, fb: "Correto! Caso concluído." },
                 { text: "Fazer varredura às cegas com o dedo", ok: false, fb: "Evite trauma." },
                 { text: "Ignorar a boca e forçar ar", ok: false, fb: "Verifique visibilidade antes." },
                 { text: "Interromper a RCP por 1 minuto", ok: false, fb: "Minimize pausas." }
@@ -909,8 +759,9 @@
 
         // OVACE Pediátrico (AHA/AAP 2025)
         return [
+          triageStep,
           {
-            badge: "Passo 1/5 • Segurança (3S)", proto: "OVACE", dea: "Acionar 192",
+            badge: "Segurança (3S)", proto: "OVACE", dea: "Acionar 192",
             anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Avalie antes de intervir.",
             text: `Antes de iniciar a desobstrução no ${isInfant ? "lactente" : "criança"}, qual é o primeiro passo?`,
             correction: "Garantir segurança da cena, do paciente e biossegurança (3S).",
@@ -922,8 +773,8 @@
             ]
           },
           {
-            badge: "Passo 2/5 • Golpes nas costas", proto: "OVACE", dea: "Acionar 192",
-            anim: "choke", animTitle: isInfant ? "Lactente (< 1 ano)" : "Criança (1a–puberdade)", animDesc: "Ciclo 5+5 AHA/AAP 2025.",
+            badge: "Golpes nas costas", proto: "OVACE", dea: "Acionar 192",
+            anim: "choke", animTitle: isInfant ? "Lactente (< 1 ano)" : "Criança", animDesc: "Ciclo 5+5 AHA/AAP 2025.",
             text: `Em OVACE grave no ${isInfant ? "lactente" : "criança"}, qual é a primeira série da AHA/AAP 2025?`,
             correction: "5 golpes nas costas (entre as escápulas) — AHA/AAP 2025.",
             options: [
@@ -934,7 +785,7 @@
             ]
           },
           {
-            badge: "Passo 3/5 • Compressões alternadas", proto: "OVACE", dea: "A caminho",
+            badge: "Compressões alternadas", proto: "OVACE", dea: "A caminho",
             anim: "cpr", animTitle: isInfant ? "Compressões torácicas" : "Compressões abdominais", animDesc: "Alternância obrigatória.",
             text: isInfant ? "Após os 5 golpes nas costas no lactente, qual compressão alternar?" : "Após os 5 golpes nas costas na criança, qual compressão alternar?",
             correction: isInfant ? "5 compressões torácicas (calcanhar de 1 mão); NUNCA abdominal em lactente." : "5 compressões abdominais alternadas com 5 golpes nas costas.",
@@ -951,38 +802,27 @@
             ]
           },
           {
-            badge: "Passo 4/5 • Transição CABD", proto: "CABD", dea: "Solicitar DEA",
+            badge: "Transição CABD", proto: "CABD", dea: "Solicitar DEA",
             anim: "check", animTitle: "Sem checar pulso", animDesc: "AHA/AAP 2025 no OVACE irresponsivo.",
             text: "A vítima ficou irresponsiva. Você deve checar pulso antes de comprimir?",
             correction: "Não: inicie protocolo CABD imediatamente pelas compressões torácicas sem checar pulso.",
             options: [
-              { text: "Não; iniciar compressões imediatamente (CABD)", ok: true, fb: "Correto!" },
+              { text: "Não; iniciar compressões imediatamente (CABD)", ok: true, fb: "Correto! Caso concluído." },
               { text: "Sim; checar pulso por 15 segundos", ok: false, fb: "Não atrase a RCP." },
               { text: "Varredura às cegas antes", ok: false, fb: "Remova apenas objeto visível." },
               { text: "Esperar o SAMU chegar", ok: false, fb: "Aja imediatamente." }
-            ]
-          },
-          {
-            badge: "Passo 5/5 • Objeto visível", proto: "CABD", dea: "Disponível",
-            anim: "aed", animTitle: "Via aérea na RCP", animDesc: "Antes das ventilações.",
-            text: "Ao abrir a via aérea para ventilar, o que fazer com o corpo estranho?",
-            correction: "Remover apenas se houver corpo estranho visível.",
-            options: [
-              { text: "Remover apenas se visível", ok: true, fb: "Correto!" },
-              { text: "Varredura às cegas", ok: false, fb: "Contraindicado." },
-              { text: "Ignorar e ventilar forçado", ok: false, fb: "Verifique antes." },
-              { text: "Suspender compressões", ok: false, fb: "Mantenha a RCP." }
             ]
           }
         ];
       }
 
-      // ================= PCR — PROTOCOLO CABD (10 PASSOS FRAGMENTADOS) =================
+      // ================= PCR — PROTOCOLO CABD =================
       return [
+        triageStep,
         {
-          badge: "Passo 1/10 • Segurança (3S)", proto: "CABD", dea: "Pendente",
+          badge: "Segurança (3S)", proto: "CABD", dea: "Pendente",
           anim: "check", animTitle: "Segurança da cena e EPI", animDesc: "Não presuma que o local é seguro.",
-          text: "Você se depara com o caso clínico descrito (pessoa caída ao chão). Qual é o primeiro passo obrigatório antes de abordar o paciente?",
+          text: "Antes de tocar na vítima caída, qual é o primeiro passo obrigatório?",
           correction: "Garantir os 3S: segurança da cena, segurança do paciente e biossegurança (uso de EPIs).",
           options: [
             { text: "Avaliar segurança da cena, do paciente e EPIs (3S)", ok: true, fb: "Correto!" },
@@ -992,16 +832,11 @@
           ]
         },
         {
-          badge: "Passo 2/10 • Responsividade", proto: "CABD", dea: "Pendente",
-          anim: "check", animTitle: "Teste de responsividade", animDesc: isPeds && isInfant ? "Sola dos pés e voz." : "Ombros e voz.",
+          badge: "Responsividade", proto: "CABD", dea: "Pendente",
+          anim: "check", animTitle: "Teste de responsividade", animDesc: "Ombros e voz.",
           text: "Após avaliar e garantir a segurança da cena, como verificar a responsividade?",
-          correction: isPeds && isInfant ? "Estimular a sola dos pés e chamar em voz alta." : "Tocar firmemente nos ombros e chamar em voz alta.",
-          options: isPeds && isInfant ? [
-            { text: "Estimular a sola dos pés e chamar em voz alta", ok: true, fb: "Correto!" },
-            { text: "Sacudir o lactente", ok: false, fb: "Nunca sacuda um lactente." },
-            { text: "Apenas olhar de longe", ok: false, fb: "Necessário estímulo tátil e verbal." },
-            { text: "Aplicar choque do DEA", ok: false, fb: "Sem indicação agora." }
-          ] : [
+          correction: "Tocar firmemente nos ombros e chamar em voz alta.",
+          options: [
             { text: "Tocar os ombros e chamar em voz alta", ok: true, fb: "Correto!" },
             { text: "Jogar água no rosto", ok: false, fb: "Inadequado." },
             { text: "Apenas observar à distância", ok: false, fb: "Necessário estímulo tátil e verbal." },
@@ -1009,7 +844,7 @@
           ]
         },
         {
-          badge: "Passo 3/10 • Acionar SAMU 192", proto: "CABD", dea: "Pendente",
+          badge: "Acionar SAMU 192", proto: "CABD", dea: "Pendente",
           anim: "check", animTitle: "Chamado de emergência", animDesc: "Acione o 192 imediatamente.",
           text: "A vítima não responde. Qual é a ação imediata para acionar suporte?",
           correction: "Acionar o SAMU 192 / Regulação Médica imediatamente.",
@@ -1021,10 +856,10 @@
           ]
         },
         {
-          badge: "Passo 4/10 • Solicitar DEA", proto: "CABD", dea: "Solicitando",
+          badge: "Solicitar DEA", proto: "CABD", dea: "Solicitando",
           anim: "aed", animTitle: "Requisição do DEA", animDesc: "Desfibrilação precoce (D do CABD).",
           text: "Qual equipamento você solicita explicitamente logo após acionar o 192?",
-          correction: "Solicitar o DEA (desfibrilador externo automático) o mais rápido possível.",
+          correction: "Solicitar o DEA o mais rápido possível.",
           options: [
             { text: "Solicitar o DEA imediatamente", ok: true, fb: "Correto!" },
             { text: "Solicitar apenas oxigênio nasal", ok: false, fb: "Priorize o DEA." },
@@ -1033,7 +868,7 @@
           ]
         },
         {
-          badge: "Passo 5/10 • Posicionamento", proto: "CABD", dea: "A caminho",
+          badge: "Posicionamento", proto: "CABD", dea: "A caminho",
           anim: "cpr", animTitle: "Superfície rígida", animDesc: "SAMU 192 — BC4/BC5.",
           text: "Em qual posição e superfície a vítima deve estar para avaliação e RCP?",
           correction: "Decúbito dorsal em superfície plana, rígida e seca.",
@@ -1045,38 +880,21 @@
           ]
         },
         {
-          badge: "Passo 6/10 • Respiração", proto: "CABD", dea: "A caminho",
-          anim: "check", animTitle: "Avaliar respiração", animDesc: "Gasping não é respiração normal.",
-          text: "Como você avalia a respiração do paciente?",
-          correction: "Ausência de respiração ou gasping (respiração agônica) contam como anormal/ausente.",
+          badge: "Respiração e Pulso", proto: "CABD", dea: "A caminho",
+          anim: "check", animTitle: "Pulso carotídeo", animDesc: "Máximo 10 segundos.",
+          text: "Como checar respiração e pulso central?",
+          correction: "Verificar ausência de respiração/gasping e pulso carotídeo simultaneamente em até 10 segundos.",
           options: [
-            { text: "Verificar se não respira ou se apresenta gasping", ok: true, fb: "Correto!" },
-            { text: "Tratar gasping como respiração normal", ok: false, fb: "Gasping é sinal de PCR." },
-            { text: "Aproximar o ouvido por 30 segundos", ok: false, fb: "Excede 10 s." },
-            { text: "Apenas olhar as pupilas", ok: false, fb: "Não avalia respiração." }
-          ]
-        },
-        {
-          badge: "Passo 7/10 • Pulso central", proto: "CABD", dea: "A caminho",
-          anim: "check", animTitle: isPeds && isInfant ? "Pulso braquial" : "Pulso carotídeo", animDesc: "Máximo 10 segundos.",
-          text: isPeds && isInfant ? "Qual pulso central checar no lactente e por quanto tempo no máximo?" : "Qual pulso central checar e por quanto tempo no máximo?",
-          correction: isPeds && isInfant ? "Pulso braquial por no máximo 10 segundos." : "Pulso carotídeo por no máximo 10 segundos.",
-          options: isPeds && isInfant ? [
-            { text: "Pulso braquial em até 10 segundos", ok: true, fb: "Correto!" },
+            { text: "Respiração/gasping + pulso carotídeo em até 10 s", ok: true, fb: "Correto!" },
             { text: "Pulso radial por 30 segundos", ok: false, fb: "Pulso errado e tempo excessivo." },
-            { text: "Pulso pedioso por 20 segundos", ok: false, fb: "Pulso periférico não indicado." },
-            { text: "Não checar pulso em PCR primária", ok: false, fb: "Cheque braquial em até 10 s." }
-          ] : [
-            { text: "Pulso carotídeo em até 10 segundos", ok: true, fb: "Correto!" },
-            { text: "Pulso radial em até 30 segundos", ok: false, fb: "Use carotídeo em até 10 s." },
-            { text: "Pulso carotídeo por 25 segundos", ok: false, fb: "Excede 10 s." },
-            { text: "Aferir PA no braço", ok: false, fb: "Atraso crítico." }
+            { text: "Tratar gasping como respiração normal", ok: false, fb: "Gasping é sinal de PCR." },
+            { text: "Aferir PA no braço antes de agir", ok: false, fb: "Atraso crítico." }
           ]
         },
         {
-          badge: "Passo 8/10 • C do CABD (Relação C:V)", proto: "CABD", dea: "A caminho",
+          badge: "C do CABD (Relação C:V)", proto: "CABD", dea: "A caminho",
           anim: "cpr", animTitle: `C — Compressões (${ratioCorrect})`, animDesc: `${state.rescuers} socorrista(s).`,
-          text: `Sem pulso confirmado = PCR (protocolo CABD). Qual relação C:V usar (${state.rescuers} socorrista${state.rescuers > 1 ? "s" : ""})?`,
+          text: `Sem pulso confirmado = PCR (CABD). Qual relação C:V usar (${state.rescuers} socorrista${state.rescuers > 1 ? "s" : ""})?`,
           correction: isPeds && state.rescuers === 2 ? "15:2 com 2 socorristas em pediatria (AHA/AAP 2025)." : "30:2 (adulto ou 1 socorrista em pediatria).",
           options: [
             { text: ratioCorrect, ok: true, fb: "Correto!" },
@@ -1086,22 +904,11 @@
           ]
         },
         {
-          badge: "Passo 9/10 • A/B do CABD (Técnica)", proto: "CABD", dea: "A caminho",
+          badge: "A/B do CABD (Técnica)", proto: "CABD", dea: "A caminho",
           anim: "cpr", animTitle: "Qualidade da RCP", animDesc: "100–120/min e retorno total.",
-          text: isPeds && isInfant
-            ? "Qual técnica de compressão torácica é recomendada em lactentes (AHA/AAP 2025)?"
-            : "Qual frequência e profundidade definem as compressões de alta qualidade no CABD?",
-          correction: isPeds && isInfant
-            ? "1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm); técnica de 2 dedos eliminada."
-            : isPeds
-              ? "100–120/min, ~5 cm (1/3 AP), retorno completo."
-              : "100–120/min, 5–6 cm, retorno completo, pausas < 10 s.",
-          options: isPeds && isInfant ? [
-            { text: "1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm)", ok: true, fb: "Correto!" },
-            { text: "2 dedos sobre o esterno", ok: false, fb: "Eliminada pela AHA/AAP 2025." },
-            { text: "60/min com 1 cm", ok: false, fb: "Insuficiente." },
-            { text: "Sem retorno do tórax", ok: false, fb: "Permita retorno completo." }
-          ] : [
+          text: "Qual frequência e profundidade definem as compressões de alta qualidade no CABD?",
+          correction: isPeds ? "100–120/min, ~5 cm (1/3 AP), retorno completo." : "100–120/min, 5–6 cm, retorno completo, pausas < 10 s.",
+          options: [
             { text: isPeds ? "100–120/min, ~5 cm, retorno completo" : "100–120/min, 5–6 cm, retorno completo", ok: true, fb: "Correto!" },
             { text: "80–90/min, 2 cm", ok: false, fb: "Abaixo do alvo." },
             { text: "140–160/min, 1 cm", ok: false, fb: "Rápido demais e raso." },
@@ -1109,14 +916,14 @@
           ]
         },
         {
-          badge: "Passo 10/10 • D do CABD (DEA)", proto: "CABD", dea: "Pronto",
+          badge: "D do CABD (DEA)", proto: "CABD", dea: "Pronto",
           anim: "aed", animTitle: "D — Desfibrilação", animDesc: "Choque único + RCP imediata.",
           text: "O DEA chegou e indicou choque. Qual é a conduta imediata?",
           correction: isPeds
             ? "Usar pás pediátricas/atenuador (se disponível), afastar todos, aplicar 1 choque e retomar RCP imediatamente por 2 min."
             : "Instalar pás no tórax seco, afastar todos, aplicar 1 choque e retomar RCP imediatamente por 2 min.",
           options: [
-            { text: "Afastar todos, aplicar 1 choque e retomar RCP imediata", ok: true, fb: "Correto!" },
+            { text: "Afastar todos, aplicar 1 choque e retomar RCP imediata", ok: true, fb: "Correto! Caso concluído." },
             { text: "Aplicar 3 choques seguidos antes de comprimir", ok: false, fb: "Protocolo atual é choque único." },
             { text: "Disparar sem avisar a equipe", ok: false, fb: "Risco grave de choque." },
             { text: "Esperar 2 minutos antes de chocar", ok: false, fb: "Atraso crítico." }
@@ -1125,8 +932,14 @@
       ];
     }
 
-    function startSimulation() {
+    function startCase(caseId) {
+      const c = CLINICAL_CASES.find(x => x.id === caseId) || CLINICAL_CASES[0];
       getAudioCtx();
+      state.activeCaseId = c.id;
+      state.audience = c.audience;
+      state.simType = c.simType;
+      state.subgroup = c.subgroup;
+      state.rescuers = c.rescuers;
       state.steps = buildSteps();
       state.stepIndex = 0;
       state.wrongAttemptsOnStep = 0;
@@ -1135,6 +948,9 @@
       state.simSeconds = 0;
       state.stability = 100;
       state.log = [];
+
+      document.getElementById("simCaseLabel").textContent = `${c.label} — ${c.title}`;
+      document.getElementById("simCaseContext").textContent = c.context;
 
       clearInterval(state.simTimerRef);
       state.simTimerRef = setInterval(() => {
@@ -1154,7 +970,7 @@
       document.getElementById("simStepNum").textContent = `${state.stepIndex + 1}/${state.steps.length}`;
       document.getElementById("simProtoBadge").textContent = s.proto;
       document.getElementById("simDeaStatus").textContent = s.dea;
-      document.getElementById("simStepBadge").textContent = s.badge;
+      document.getElementById("simStepBadge").textContent = `Etapa ${state.stepIndex + 1}/${state.steps.length} • ${s.badge}`;
       document.getElementById("simNarrative").textContent = s.text;
       document.getElementById("simAnimSvg").innerHTML = animSvg(s.anim);
       document.getElementById("simAnimTitle").textContent = s.animTitle;
@@ -1269,6 +1085,10 @@
       document.getElementById("dbStability").textContent = state.stability + "%";
       document.getElementById("dbErrors").textContent = state.totalErrors;
 
+      const c = CLINICAL_CASES.find(x => x.id === state.activeCaseId);
+      const protoLabel = state.simType === "ovace" ? "OVACE" : state.simType === "pr" ? "Parada Respiratória (AB)" : "PCR (CABD)";
+      document.getElementById("dbSubtitle").textContent = `${c ? c.title : "Caso"} — ${protoLabel}.`;
+
       const errorsOnly = state.log.filter(i => !i.ok);
       const list = errorsOnly.length ? errorsOnly : state.log;
       document.getElementById("dbTimeline").innerHTML = list.map(i => `
@@ -1339,6 +1159,7 @@
 
     if (sessionStorage.getItem("sbv_auth") === "1") {
       document.getElementById("topbar").style.display = "block";
+      renderCaseGrid();
       showScreen("menu");
     }
 
