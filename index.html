@@ -167,7 +167,6 @@
     .anim-caption { font-size: 12px; color: var(--muted); }
     .anim-caption strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
 
-    /* Animated SVG cues */
     @keyframes pulseBeat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.14); }
@@ -304,7 +303,7 @@
       <!-- TELA 1: MENU -->
       <section class="screen" id="screen-menu">
         <h2 class="section-title">Painel de Treinamento</h2>
-        <p class="section-sub">Selecione o público-alvo e o simulador. Para gravar o protocolo, o erro bloqueia o avanço até você acertar.</p>
+        <p class="section-sub">Selecione o público-alvo e o simulador. Para fixar o protocolo, o erro bloqueia o avanço até você acertar.</p>
 
         <div class="audience-toggle">
           <button class="aud-btn active-adult" id="audAdult" type="button" onclick="setAudience('adult')">
@@ -323,13 +322,13 @@
           <button class="mode-card" type="button" onclick="openConfig('pcr')">
             <span class="mode-badge">Passos fragmentados</span>
             <div class="mode-title">Simulação Clínica (PCR + DEA)</div>
-            <div class="mode-desc">Cada conduta é cobrada separadamente. Erros bloqueiam o avanço e exigem correção.</div>
+            <div class="mode-desc">3S, responsividade, SAMU 192, DEA, posicionamento, respiração/pulso, RCP e choque. Erros bloqueiam o avanço.</div>
           </button>
 
           <button class="mode-card" type="button" onclick="openConfig('ovace')">
             <span class="mode-badge">AHA 2025 &bull; 5+5</span>
             <div class="mode-title">Simulação OVACE (Engasgo)</div>
-            <div class="mode-desc">Etapas fragmentadas para obstrução leve/grave, manobras 5+5, Heimlich e PCR pós-engasgo.</div>
+            <div class="mode-desc">3S, gravidade, manobras 5+5 (lactente/criança), Heimlich (adulto) e transição para RCP.</div>
           </button>
 
           <button class="mode-card" type="button" onclick="openGuide()">
@@ -377,8 +376,8 @@
           <div class="card">
             <div class="status-strip">
               <div class="stat-pill"><div class="stat-label">Tempo</div><div class="stat-val" id="simTime">00:00</div></div>
-              <div class="stat-pill"><div class="stat-label">Passo</div><div class="stat-val" id="simStepNum">1/6</div></div>
-              <div class="stat-pill"><div class="stat-label">Paciente</div><div class="stat-val" id="simPatientStatus">Arresponsivo</div></div>
+              <div class="stat-pill"><div class="stat-label">Passo</div><div class="stat-val" id="simStepNum">1/10</div></div>
+              <div class="stat-pill"><div class="stat-label">Paciente</div><div class="stat-val" id="simPatientStatus">Avaliando</div></div>
               <div class="stat-pill"><div class="stat-label">DEA</div><div class="stat-val" id="simDeaStatus">Pendente</div></div>
             </div>
 
@@ -433,7 +432,7 @@
         <div class="card" id="guideContent"></div>
       </section>
 
-      <!-- TELA 6: DEBRIEFING -->
+      <!-- TELA 5: DEBRIEFING -->
       <section class="screen" id="screen-debrief">
         <h2 class="section-title">Retorno do Atendimento</h2>
         <p class="section-sub">Confira os erros cometidos e a correção protocolar de cada passo para fixação.</p>
@@ -477,7 +476,6 @@
       log: []
     };
 
-    // Áudio Web Audio API (alto e limpo)
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -570,7 +568,7 @@
 
       if (state.audience === "adult") {
         document.getElementById("configTitle").textContent = type === "pcr" ? "PCR Adulto (SAMU 192)" : "OVACE Adulto (SAMU 192)";
-        document.getElementById("configSub").textContent = "Passos fragmentados — Protocolos BC3, BC5 e BC9.";
+        document.getElementById("configSub").textContent = "Passos fragmentados — Protocolos BC1, BC3, BC4, BC5 e BC9.";
         if (type === "pcr") {
           subLabel.textContent = "Tipo de ocorrência";
           state.subgroup = "witnessed";
@@ -628,16 +626,15 @@
 
       if (state.simType === "pcr") {
         prev.textContent = state.audience === "adult"
-          ? "Adulto colapsa em área segura. Você responderá cada etapa separadamente (segurança, SAMU 192, DEA, pulso, RCP e choque)."
-          : `${state.subgroup === "infant" ? "Lactente (< 1 ano)" : "Criança"} sem resposta em área segura. Etapas fragmentadas segundo AHA/AAP 2025.`;
+          ? "Um adulto colapsa subitamente em uma área movimentada. Você responderá cada etapa isoladamente: 3S (cena/EPI), responsividade, SAMU 192, DEA, posicionamento, respiração/gasping, pulso carotídeo, relação 30:2, técnica de RCP e choque do DEA."
+          : `${state.subgroup === "infant" ? "Lactente (< 1 ano)" : "Criança"} imóvel e sem resposta. Você responderá cada etapa isoladamente: 3S, responsividade, ajuda/SAMU 192, DEA, superfície rígida, respiração/pulso, relação C:V, técnica AHA/AAP 2025 e DEA.`;
       } else {
         prev.textContent = state.audience === "adult"
-          ? `Adulto com OVACE (${state.subgroup === "mild" ? "leve" : "grave"}). Etapas fragmentadas conforme SAMU 192 (BC3).`
-          : `${state.subgroup === "infant" ? "Lactente (< 1 ano)" : "Criança"} com OVACE grave. Etapas fragmentadas (5+5 e transição para RCP).`;
+          ? `Adulto com engasgo (${state.subgroup === "mild" ? "leve" : "grave"}). Etapas fragmentadas: 3S, classificação da gravidade, conduta e transição para RCP se necessário (SAMU 192 — BC3).`
+          : `${state.subgroup === "infant" ? "Lactente (< 1 ano)" : "Criança"} com engasgo grave. Etapas fragmentadas: 3S, 5 golpes nas costas, 5 compressões alternadas e transição para RCP sem checar pulso (AHA/AAP 2025).`;
       }
     }
 
-    // SVG animações didáticas
     function animSvg(kind) {
       if (kind === "cpr") {
         return `<svg width="64" height="64" viewBox="0 0 64 64">
@@ -668,7 +665,6 @@
       </svg>`;
     }
 
-    // Sequências FRAGMENTADAS
     function buildSteps() {
       const isPeds = state.audience === "peds";
       const isInfant = state.subgroup === "infant";
@@ -679,31 +675,43 @@
           if (state.subgroup === "mild") {
             return [
               {
-                badge: "Passo 1/3 • Gravidade", patient: "Tosse eficaz", dea: "Não indicado",
+                badge: "Passo 1/4 • 3S (Segurança e EPI)", patient: "Avaliando cena", dea: "Não indicado",
+                anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Protocolo SAMU 192 — PE1/PE2/PE3.",
+                text: "Antes de se aproximar da vítima engasgada, qual é a primeira etapa obrigatória?",
+                correction: "Avaliar os 3S: segurança da cena, segurança do paciente e biossegurança (EPIs).",
+                options: [
+                  { text: "Avaliar segurança da cena e usar EPIs (3S)", ok: true, fb: "Correto!" },
+                  { text: "Aplicar manobra de Heimlich imediatamente", ok: false, fb: "Primeiro garanta segurança e avalie a gravidade." },
+                  { text: "Fazer varredura digital às cegas", ok: false, fb: "Nunca faça varredura às cegas." },
+                  { text: "Iniciar compressões torácicas", ok: false, fb: "Sem indicação." }
+                ]
+              },
+              {
+                badge: "Passo 2/4 • Gravidade", patient: "Tosse eficaz", dea: "Não indicado",
                 anim: "check", animTitle: "Avaliação da tosse", animDesc: "Paciente fala e tosse vigorosamente.",
                 text: "O adulto engasgou, mas fala e tosse com força. Como classificar?",
                 correction: "Obstrução leve: paciente mantém troca aérea e tosse eficaz (SAMU 192 — BC3).",
                 options: [
-                  { text: "Obstrução leve (tosse eficaz)", ok: true, fb: "Correto! Não interfira na tosse eficaz." },
+                  { text: "Obstrução leve (tosse eficaz)", ok: true, fb: "Correto!" },
                   { text: "Obstrução grave com PCR imediata", ok: false, fb: "Incorreto. Há emissão de som e tosse forte." },
                   { text: "Parada respiratória sem pulso", ok: false, fb: "Incorreto. Ele está responsivo." },
                   { text: "Indicação de DEA imediato", ok: false, fb: "Incorreto. Não há PCR." }
                 ]
               },
               {
-                badge: "Passo 2/3 • Conduta inicial", patient: "Observação", dea: "Não indicado",
-                anim: "check", animTitle: "Estímulo à tosse", animDesc: "Evite manobras invasivas na tosse leve.",
+                badge: "Passo 3/4 • Conduta inicial", patient: "Observação", dea: "Não indicado",
+                anim: "check", animTitle: "Estímulo à tosse", animDesc: "Não interfira na tosse eficaz.",
                 text: "Qual é a conduta imediata na obstrução leve?",
                 correction: "Incentivar tosse vigorosa, acalmar e observar continuamente possível piora (BC3).",
                 options: [
-                  { text: "Incentivar tosse vigorosa e monitorar", ok: true, fb: "Correto! Mantenha vigilância." },
+                  { text: "Incentivar tosse vigorosa e monitorar", ok: true, fb: "Correto!" },
                   { text: "Aplicar manobra de Heimlich", ok: false, fb: "Não aplique compressões abdominais na obstrução leve." },
                   { text: "Fazer varredura digital às cegas", ok: false, fb: "Nunca faça varredura às cegas." },
                   { text: "Oferecer água em grande volume", ok: false, fb: "Evite líquidos durante o engasgo." }
                 ]
               },
               {
-                badge: "Passo 3/3 • Reavaliação", patient: "Estável", dea: "Concluído",
+                badge: "Passo 4/4 • Reavaliação", patient: "Estável", dea: "Concluído",
                 anim: "check", animTitle: "Registro e regulação", animDesc: "Comunique dados à Regulação se necessário.",
                 text: "Após expelir o alimento, qual é o passo final?",
                 correction: "Reavaliar respiração/sinais vitais e registrar/passar dados à Regulação Médica.",
@@ -718,19 +726,31 @@
           }
           return [
             {
-              badge: "Passo 1/4 • Manobra inicial", patient: "OVACE grave", dea: "Acionar 192",
+              badge: "Passo 1/5 • 3S (Segurança e EPI)", patient: "Avaliando cena", dea: "Não indicado",
+              anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Protocolo SAMU 192 — PE1/PE2/PE3.",
+              text: "Antes de abordar a vítima com engasgo grave, o que você deve garantir?",
+              correction: "Avaliar os 3S: segurança da cena, segurança do paciente e biossegurança (EPIs).",
+              options: [
+                { text: "Segurança da cena, do paciente e EPIs (3S)", ok: true, fb: "Correto!" },
+                { text: "Fazer varredura digital às cegas", ok: false, fb: "Nunca faça varredura às cegas." },
+                { text: "Oferecer água", ok: false, fb: "Contraindicado." },
+                { text: "Esperar perder a consciência", ok: false, fb: "Aja assim que a cena for segura." }
+              ]
+            },
+            {
+              badge: "Passo 2/5 • Manobra inicial", patient: "OVACE grave", dea: "Acionar 192",
               anim: "choke", animTitle: "Engasgo grave no adulto", animDesc: "Tosse silenciosa e cianose.",
               text: "Adulto consciente com obstrução grave (não fala). Qual manobra executar primeiro?",
               correction: "Manobra de Heimlich (compressões abdominais rápidas em 'J'; esterno em gestantes/obesos).",
               options: [
-                { text: "Manobra de Heimlich (compressões abdominais)", ok: true, fb: "Correto!" },
+                { text: "Manobra de Heimlich (compressões abdominais em 'J')", ok: true, fb: "Correto!" },
                 { text: "Incentivar tosse e aguardar", ok: false, fb: "Tosse silenciosa exige intervenção imediata." },
                 { text: "Varredura digital às cegas", ok: false, fb: "Proibido: risco de aprofundar o objeto." },
                 { text: "Ventilação com BVM sem desobstruir", ok: false, fb: "Priorize desobstrução." }
               ]
             },
             {
-              badge: "Passo 2/4 • Acionamento", patient: "Solicitando apoio", dea: "A caminho",
+              badge: "Passo 3/5 • Acionamento", patient: "Solicitando apoio", dea: "A caminho",
               anim: "aed", animTitle: "SAMU 192 e DEA", animDesc: "Garanta suporte avançado.",
               text: "Enquanto mantém o atendimento, o que providenciar?",
               correction: "Acionar o SAMU 192 e solicitar DEA/suporte avançado de vida.",
@@ -742,7 +762,7 @@
               ]
             },
             {
-              badge: "Passo 3/4 • Agravamento", patient: "Irresponsivo", dea: "Preparar RCP",
+              badge: "Passo 4/5 • Agravamento", patient: "Irresponsivo", dea: "Preparar RCP",
               anim: "cpr", animTitle: "Perda de consciência", animDesc: "Deite em superfície rígida.",
               text: "O paciente perdeu a consciência! Qual é o próximo passo?",
               correction: "Posicionar em decúbito dorsal em superfície rígida e iniciar compressões torácicas.",
@@ -754,7 +774,7 @@
               ]
             },
             {
-              badge: "Passo 4/4 • Via aérea antes de ventilar", patient: "RCP ativa", dea: "Disponível",
+              badge: "Passo 5/5 • Via aérea antes de ventilar", patient: "RCP ativa", dea: "Disponível",
               anim: "check", animTitle: "Inspeção oral", animDesc: "Apenas objeto visível.",
               text: "Antes de aplicar as 2 ventilações do ciclo 30:2, o que fazer na boca?",
               correction: "Inspecionar a cavidade oral e remover apenas se houver corpo estranho visível.",
@@ -771,7 +791,19 @@
         // OVACE Pediátrico (AHA/AAP 2025)
         return [
           {
-            badge: "Passo 1/4 • Golpes nas costas", patient: "OVACE grave", dea: "Acionar 192",
+            badge: "Passo 1/5 • 3S (Segurança)", patient: "Avaliando cena", dea: "Acionar 192",
+            anim: "check", animTitle: "Segurança da cena (3S)", animDesc: "Avalie antes de intervir.",
+            text: `Antes de iniciar a desobstrução no ${isInfant ? "lactente" : "criança"}, qual é o primeiro passo?`,
+            correction: "Garantir segurança da cena, do paciente e biossegurança (3S).",
+            options: [
+              { text: "Garantir segurança da cena e do paciente (3S)", ok: true, fb: "Correto!" },
+              { text: "Fazer varredura digital às cegas", ok: false, fb: "Contraindicado (Class 3: Harm)." },
+              { text: "Dar leite ou água", ok: false, fb: "Contraindicado." },
+              { text: "Aguardar perder a consciência", ok: false, fb: "Aja imediatamente após garantir segurança." }
+            ]
+          },
+          {
+            badge: "Passo 2/5 • Golpes nas costas", patient: "OVACE grave", dea: "Acionar 192",
             anim: "choke", animTitle: isInfant ? "Lactente (< 1 ano)" : "Criança (1a–puberdade)", animDesc: "Ciclo 5+5 da AHA/AAP 2025.",
             text: `Em OVACE grave no ${isInfant ? "lactente" : "criança"}, qual é a primeira série da AHA/AAP 2025?`,
             correction: "5 golpes nas costas (entre as escápulas) — AHA/AAP 2025.",
@@ -783,7 +815,7 @@
             ]
           },
           {
-            badge: "Passo 2/4 • Compressões alternadas", patient: "OVACE grave", dea: "A caminho",
+            badge: "Passo 3/5 • Compressões alternadas", patient: "OVACE grave", dea: "A caminho",
             anim: "cpr", animTitle: isInfant ? "Compressões torácicas" : "Compressões abdominais", animDesc: "Alternância obrigatória.",
             text: isInfant
               ? "Após os 5 golpes nas costas no lactente, qual compressão alternar?"
@@ -804,7 +836,7 @@
             ]
           },
           {
-            badge: "Passo 3/4 • Irresponsividade", patient: "Irresponsivo", dea: "Solicitar DEA",
+            badge: "Passo 4/5 • Irresponsividade", patient: "Irresponsivo", dea: "Solicitar DEA",
             anim: "check", animTitle: "Sem checar pulso", animDesc: "AHA/AAP 2025 no OVACE irresponsivo.",
             text: "A vítima ficou irresponsiva. Você deve checar pulso antes de comprimir?",
             correction: "Não: inicie RCP imediatamente pelas compressões torácicas sem checar pulso.",
@@ -816,7 +848,7 @@
             ]
           },
           {
-            badge: "Passo 4/4 • Objeto visível", patient: "RCP ativa", dea: "Disponível",
+            badge: "Passo 5/5 • Objeto visível", patient: "RCP ativa", dea: "Disponível",
             anim: "aed", animTitle: "Via aérea na RCP", animDesc: "Antes das ventilações.",
             text: "Ao abrir a via aérea para ventilar, o que fazer com o corpo estranho?",
             correction: "Remover apenas se houver corpo estranho visível na cavidade oral.",
@@ -830,46 +862,110 @@
         ];
       }
 
-      // PCR (Adulto & Pediátrico) — FRAGMENTADO
+      // PCR (Adulto — SAMU 192 & Pediátrico — AHA/AAP 2025) — FRAGMENTADO EM 10 PASSOS
       return [
         {
-          badge: "Passo 1/6 • Acionar ajuda", patient: "Arresponsivo", dea: "Pendente",
-          anim: "check", animTitle: "Chamado de emergência", animDesc: "Cena segura confirmada.",
-          text: "Vítima arresponsiva em cena segura. Qual é a primeira ação isolada?",
-          correction: "Acionar o serviço de emergência (SAMU 192) / pedir ajuda imediata.",
+          badge: "Passo 1/10 • Segurança (3S)", patient: "Avaliando cena", dea: "Pendente",
+          anim: "check", animTitle: "Segurança da cena e EPI", animDesc: "SAMU 192 — PE1/PE2/PE3/BC1.",
+          text: "Você chega ao local com uma vítima caída. Qual é o primeiro passo obrigatório antes de tocar no paciente?",
+          correction: "Garantir os 3S: segurança da cena, segurança do paciente e biossegurança (uso de EPIs).",
           options: [
-            { text: "Acionar SAMU 192 / pedir ajuda", ok: true, fb: "Correto!" },
-            { text: "Aplicar choque do DEA", ok: false, fb: "Ainda não há avaliação nem DEA." },
-            { text: "Iniciar 30 compressões sem pedir ajuda", ok: false, fb: "Chame ajuda primeiro." },
-            { text: "Colocar em decúbito lateral", ok: false, fb: "Avalie respiração e pulso." }
+            { text: "Garantir segurança da cena, do paciente e EPIs (3S)", ok: true, fb: "Correto!" },
+            { text: "Checar pulso carotídeo imediatamente", ok: false, fb: "Nunca aborde a cena sem garantir segurança e EPI." },
+            { text: "Aplicar choque do DEA", ok: false, fb: "Ainda não há avaliação nem segurança." },
+            { text: "Iniciar compressões torácicas", ok: false, fb: "Segurança da cena vem primeiro." }
           ]
         },
         {
-          badge: "Passo 2/6 • Solicitar DEA", patient: "Arresponsivo", dea: "Solicitando",
-          anim: "aed", animTitle: "Requisição do DEA", animDesc: "Envie alguém buscar o DEA.",
-          text: "Em seguida, qual equipamento você solicita explicitamente?",
-          correction: "Solicitar o DEA / desfibrilador o mais rápido possível.",
+          badge: "Passo 2/10 • Responsividade", patient: "Verificando resposta", dea: "Pendente",
+          anim: "check", animTitle: "Teste de responsividade", animDesc: "Toque os ombros e chame em voz alta.",
+          text: "Cena segura. Como você verifica a responsividade do paciente?",
+          correction: isPeds && isInfant
+            ? "Tocar levemente/estimular os pés (sola dos pés) e chamar em voz alta."
+            : "Tocar firmemente nos ombros e chamar em voz alta (\"Você está bem?\").",
+          options: isPeds && isInfant ? [
+            { text: "Estimular a sola dos pés e chamar em voz alta", ok: true, fb: "Correto!" },
+            { text: "Sacudir o lactente pelos braços", ok: false, fb: "Nunca sacuda um lactente." },
+            { text: "Apenas olhar de longe", ok: false, fb: "É necessário estímulo tátil e verbal." },
+            { text: "Aplicar choque do DEA", ok: false, fb: "Sem indicação agora." }
+          ] : [
+            { text: "Tocar os ombros e chamar em voz alta", ok: true, fb: "Correto!" },
+            { text: "Jogar água no rosto da vítima", ok: false, fb: "Conduta inadequada." },
+            { text: "Apenas observar à distância", ok: false, fb: "É necessário estímulo tátil e verbal." },
+            { text: "Iniciar compressões antes de testar resposta", ok: false, fb: "Primeiro confirme arresponsividade." }
+          ]
+        },
+        {
+          badge: "Passo 3/10 • Acionar SAMU 192", patient: "Arresponsivo", dea: "Pendente",
+          anim: "check", animTitle: "Chamado de emergência", animDesc: "Acione o 192 / Regulação Médica.",
+          text: "A vítima não responde. Qual é a ação imediata para acionar suporte?",
+          correction: "Acionar o SAMU 192 / Regulação Médica imediatamente.",
+          options: [
+            { text: "Acionar o SAMU 192 / pedir ajuda", ok: true, fb: "Correto!" },
+            { text: "Esperar 2 minutos para ligar", ok: false, fb: "Atraso crítico." },
+            { text: "Colocar em decúbito lateral e sair", ok: false, fb: "Nunca abandone vítima arresponsiva." },
+            { text: "Aferir temperatura axilar", ok: false, fb: "Irrelevante na emergência." }
+          ]
+        },
+        {
+          badge: "Passo 4/10 • Solicitar DEA", patient: "Arresponsivo", dea: "Solicitando",
+          anim: "aed", animTitle: "Requisição do DEA", animDesc: "Peça para trazerem o DEA agora.",
+          text: "Qual equipamento você solicita explicitamente logo após acionar o 192?",
+          correction: "Solicitar o DEA (desfibrilador externo automático) o mais rápido possível.",
           options: [
             { text: "Solicitar o DEA imediatamente", ok: true, fb: "Correto!" },
-            { text: "Solicitar oxigênio nasal de 2 L/min", ok: false, fb: "Priorize o DEA." },
-            { text: "Aguardar 2 minutos para pedir", ok: false, fb: "Atraso prejudicial." },
-            { text: "Não pedir DEA em PCR", ok: false, fb: "DEA é essencial." }
+            { text: "Solicitar apenas oxigênio nasal", ok: false, fb: "Priorize o DEA." },
+            { text: "Não pedir DEA fora do hospital", ok: false, fb: "O DEA é essencial em PCR extra-hospitalar." },
+            { text: "Pedir glicosímetro antes de tudo", ok: false, fb: "Priorize desfibrilação precoce." }
           ]
         },
         {
-          badge: "Passo 3/6 • Checagem", patient: "Avaliando", dea: "A caminho",
-          anim: "check", animTitle: "Respiração e pulso", animDesc: "Máximo de 10 segundos.",
-          text: "Como avaliar respiração e pulso central?",
-          correction: "Avaliar simultaneamente ausência de respiração/gasping e pulso em até 10 segundos.",
+          badge: "Passo 5/10 • Posicionamento", patient: "Arresponsivo", dea: "A caminho",
+          anim: "cpr", animTitle: "Superfície rígida", animDesc: "SAMU 192 — BC4/BC5.",
+          text: "Em qual posição e superfície a vítima deve estar para avaliação e possível RCP?",
+          correction: "Decúbito dorsal em superfície plana, rígida e seca.",
           options: [
-            { text: "Simultaneamente (respiração/gasping + pulso) em até 10 s", ok: true, fb: "Correto!" },
-            { text: "Checar pulso por 20–30 segundos", ok: false, fb: "Excede o limite de 10 s." },
-            { text: "Apenas olhar a pupila", ok: false, fb: "Não define PCR." },
-            { text: "Aferir PA antes de agir", ok: false, fb: "Atraso crítico." }
+            { text: "Decúbito dorsal em superfície plana, rígida e seca", ok: true, fb: "Correto!" },
+            { text: "Decúbito lateral em colchão macio", ok: false, fb: "Impede compressões eficazes." },
+            { text: "Sentado apoiado na parede", ok: false, fb: "Inadequado para RCP." },
+            { text: "Decúbito ventral (de bruços)", ok: false, fb: "Inadequado para avaliação e RCP." }
           ]
         },
         {
-          badge: "Passo 4/6 • Relação C:V", patient: "PCR confirmada", dea: "A caminho",
+          badge: "Passo 6/10 • Respiração", patient: "Avaliando", dea: "A caminho",
+          anim: "check", animTitle: "Avaliar respiração", animDesc: "Gasping não é respiração normal.",
+          text: "Como você avalia a respiração do paciente?",
+          correction: "Observar expansibilidade torácica; ausência de respiração ou gasping (respiração agônica) contam como anormal/ausente.",
+          options: [
+            { text: "Verificar se não respira ou se apresenta gasping", ok: true, fb: "Correto!" },
+            { text: "Tratar gasping como respiração normal", ok: false, fb: "Gasping é sinal de PCR." },
+            { text: "Aproximar o ouvido por 30 segundos", ok: false, fb: "Excede o tempo limite de 10 s." },
+            { text: "Apenas olhar as pupilas", ok: false, fb: "Não avalia respiração." }
+          ]
+        },
+        {
+          badge: "Passo 7/10 • Pulso central", patient: "Avaliando", dea: "A caminho",
+          anim: "check", animTitle: isPeds && isInfant ? "Pulso braquial" : "Pulso carotídeo", animDesc: "Tempo máximo: 10 segundos.",
+          text: isPeds && isInfant
+            ? "Qual pulso central checar no lactente e por quanto tempo no máximo?"
+            : "Qual pulso central checar e por quanto tempo no máximo?",
+          correction: isPeds && isInfant
+            ? "Pulso braquial por no máximo 10 segundos."
+            : "Pulso carotídeo por no máximo 10 segundos (SAMU 192 — BC5/BC9).",
+          options: isPeds && isInfant ? [
+            { text: "Pulso braquial em até 10 segundos", ok: true, fb: "Correto!" },
+            { text: "Pulso radial por 30 segundos", ok: false, fb: "Pulso errado e tempo excessivo." },
+            { text: "Pulso pedioso por 20 segundos", ok: false, fb: "Pulso periférico não é indicado." },
+            { text: "Não checar pulso em PCR primária", ok: false, fb: "Cheque braquial em até 10 s." }
+          ] : [
+            { text: "Pulso carotídeo em até 10 segundos", ok: true, fb: "Correto!" },
+            { text: "Pulso radial em até 30 segundos", ok: false, fb: "Use o carotídeo em no máximo 10 s." },
+            { text: "Pulso carotídeo por 25 segundos", ok: false, fb: "Excede o limite de 10 s." },
+            { text: "Aferir PA no braço antes de agir", ok: false, fb: "Atraso crítico." }
+          ]
+        },
+        {
+          badge: "Passo 8/10 • Relação C:V", patient: "PCR confirmada", dea: "A caminho",
           anim: "cpr", animTitle: `Relação ${ratioCorrect}`, animDesc: `${state.rescuers} socorrista(s).`,
           text: `Sem pulso: qual relação compressão:ventilação usar (${state.rescuers} socorrista${state.rescuers > 1 ? "s" : ""})?`,
           correction: isPeds && state.rescuers === 2
@@ -883,16 +979,16 @@
           ]
         },
         {
-          badge: "Passo 5/6 • Técnica", patient: "RCP ativa", dea: "A caminho",
+          badge: "Passo 9/10 • Técnica da RCP", patient: "RCP ativa", dea: "A caminho",
           anim: "cpr", animTitle: "Qualidade da RCP", animDesc: "100–120/min e retorno total.",
           text: isPeds && isInfant
             ? "Qual técnica de compressão torácica é recomendada em lactentes (AHA/AAP 2025)?"
             : "Qual frequência e profundidade definem a RCP de alta qualidade?",
           correction: isPeds && isInfant
-            ? "1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm); 2 dedos foi eliminada."
+            ? "1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm); a técnica de 2 dedos foi eliminada."
             : isPeds
               ? "100–120/min, ~5 cm (1/3 AP), 1 ou 2 mãos, retorno completo."
-              : "100–120/min, 5–6 cm, retorno completo, pausas < 10 s.",
+              : "100–120/min, 5–6 cm, retorno completo, pausas < 10 s e troca a cada 2 min.",
           options: isPeds && isInfant ? [
             { text: "1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm)", ok: true, fb: "Correto!" },
             { text: "2 dedos sobre o esterno", ok: false, fb: "Eliminada pela AHA/AAP 2025." },
@@ -906,13 +1002,15 @@
           ]
         },
         {
-          badge: "Passo 6/6 • Choque do DEA", patient: "PCR em andamento", dea: "Pronto",
+          badge: "Passo 10/10 • Uso do DEA", patient: "PCR em andamento", dea: "Pronto",
           anim: "aed", animTitle: "Segurança no choque", animDesc: "Choque único + RCP imediata.",
-          text: "DEA indica choque. Qual é a conduta de segurança imediata?",
-          correction: "Afastar todos do paciente, disparar 1 choque e retomar a RCP imediatamente.",
+          text: "O DEA chegou e indicou choque. Qual é a conduta imediata?",
+          correction: isPeds
+            ? "Usar pás pediátricas/atenuador (se disponível), afastar todos, aplicar 1 choque e retomar RCP imediatamente por 2 min."
+            : "Instalar pás no tórax seco, afastar todos, aplicar 1 choque e retomar RCP imediatamente por 2 min.",
           options: [
-            { text: "Afastar todos, aplicar 1 choque e retomar RCP", ok: true, fb: "Correto!" },
-            { text: "Aplicar 3 choques seguidos", ok: false, fb: "Protocolo atual é choque único." },
+            { text: "Afastar todos, aplicar 1 choque e retomar RCP imediata", ok: true, fb: "Correto!" },
+            { text: "Aplicar 3 choques seguidos antes de comprimir", ok: false, fb: "Protocolo atual é choque único." },
             { text: "Disparar sem avisar a equipe", ok: false, fb: "Risco grave de choque." },
             { text: "Esperar 2 minutos antes de chocar", ok: false, fb: "Atraso crítico." }
           ]
@@ -980,7 +1078,6 @@
       const fb = document.getElementById("simFeedback");
 
       if (!opt.ok) {
-        // BLOQUEIA O AVANÇO: não passa para o próximo passo
         state.totalErrors++;
         state.wrongAttemptsOnStep++;
         state.simSeconds += 10;
@@ -1003,7 +1100,6 @@
         return;
       }
 
-      // Acertou
       if (state.wrongAttemptsOnStep === 0) state.firstTryHits++;
       btn.classList.add("correct-picked");
       document.querySelectorAll("#simOptions .opt-btn").forEach(b => b.disabled = true);
@@ -1081,15 +1177,15 @@
 
     const GUIDE_DATA = {
       adult: [
-        { q: "1. PCR Adulto (SAMU 192 — BC5/BC9)", a: "3S → Acionar SAMU 192 → Pedir DEA → Checar respiração/pulso (≤ 10 s) → 30:2 (100–120/min, 5–6 cm, retorno completo)." },
-        { q: "2. DEA Adulto", a: "Instalar pás no tórax seco; choque único se indicado e retorno imediato às compressões." }
+        { q: "1. PCR Adulto (SAMU 192 — BC1/BC4/BC5/BC9)", a: "3S (cena/paciente/EPI) → Responsividade (ombros/voz) → Acionar SAMU 192 → Pedir DEA → Decúbito dorsal em superfície rígida → Checar respiração/gasping → Pulso carotídeo (≤ 10 s) → 30:2 (100–120/min, 5–6 cm, retorno completo, troca a cada 2 min)." },
+        { q: "2. DEA Adulto", a: "Instalar pás no tórax seco; afastar todos, choque único se indicado e retorno imediato às compressões." }
       ],
       child: [
         { q: "1. Faixa etária (AHA/AAP 2025)", a: "~1 ano até sinais de puberdade. Relação: 30:2 (1 soc.) ou 15:2 (2 soc.)." },
         { q: "2. Técnica e DEA", a: "100–120/min, ~5 cm (1 ou 2 mãos). Atenuador/pás pediátricas (< 8 anos) se disponíveis." }
       ],
       infant: [
-        { q: "1. Atualização AHA/AAP 2025", a: "2 dedos eliminada. Usar 1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm)." },
+        { q: "1. Atualização AHA/AAP 2025", a: "Técnica de 2 dedos eliminada. Usar 1 mão (calcanhar) ou 2 polegares envolvendo o tórax (~4 cm)." },
         { q: "2. Relação C:V", a: "30:2 (1 socorrista) ou 15:2 (2 socorristas). Resgate com pulso: 1 vent. a cada 2–3 s (20–30/min)." }
       ],
       ovace: [
