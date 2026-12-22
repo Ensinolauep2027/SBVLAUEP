@@ -1,0 +1,18 @@
+{
+  "name": "SBV Pro — Adulto e Pediátrico",
+  "short_name": "SBV Pro",
+  "description": "Treinamento interativo de Suporte Básico de Vida (AHA/AAP 2025 e SAMU 192).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d16",
+  "theme_color": "#070d16",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23070d16'/><path d='M96 148l-10-9C52 108 32 90 32 68a32 32 0 0 1 64-12 32 32 0 0 1 64 12c0 22-20 40-54 71l-10 9z' fill='%23ef4444'/><polyline points='58,84 80,84 90,62 102,106 112,84 134,84' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
