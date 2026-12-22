@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SBV Pro — Adulto &amp; Pediátrico | AHA/AAP 2025 &amp; SAMU 192</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#070d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #070d16;
+      --bg-elev: #0e1726;
+      --card: #131f33;
+      --card-2: #182740;
+      --border: #253652;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --adult: #ef4444;
+      --adult-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --peds: #06b6d4;
+      --peds-soft: rgba(6, 182, 212, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --accent: var(--adult);
+      --accent-soft: var(--adult-soft);
+    }
+
+    body[data-mode="peds"] {
+      --accent: var(--peds);
+      --accent-soft: var(--peds-soft);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #122138 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100dvh;
+      line-height: 1.45;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 13, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.muted {
+      opacity: 0.65;
+    }
+
+    main.container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-wrap {
+      min-height: calc(100dvh - 40px);
+      display: grid;
+      place-items: center;
+      padding: 20px 12px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, var(--card), var(--bg-elev));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1.5px solid var(--adult);
+      display: grid;
+      place-items: center;
+      color: var(--adult);
+    }
+
+    .login-title {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .login-sub {
+      margin: 6px 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus {
+      border-color: var(--adult);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .login-foot {
+      margin-top: 20px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .audience-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .aud-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .aud-btn:active {
+      transform: scale(0.98);
+    }
+
+    .aud-btn.active-adult {
+      border-color: var(--adult);
+      background: var(--adult-soft);
+    }
+
+    .aud-btn.active-peds {
+      border-color: var(--peds);
+      background: var(--peds-soft);
+    }
+
+    .aud-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .aud-name {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .aud-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .mode-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .mode-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .mode-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .mode-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--bg-elev);
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stability-wrap {
+      margin-bottom: 14px;
+    }
+
+    .stability-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stability-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stability-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--ok);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .narrative-box {
+      background: var(--bg-elev);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .narrative-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .feedback-box {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: #dcfce7;
+    }
+
+    .feedback-box.warn {
+      display: block;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      color: #fef3c7;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--adult);
+      color: #fee2e2;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 58px;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .sim-log {
+      margin-top: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .sim-log h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .log-item {
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(37, 54, 82, 0.5);
+    }
+
+    .log-item:last-child {
+      border-bottom: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .accordion-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(37, 54, 82, 0.6);
+      padding-top: 12px;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elev);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .metro-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .metro-ring-wrap {
+      display: grid;
+      place-items: center;
+      padding: 10px 0;
+    }
+
+    .metro-ring {
+      width: clamp(220px, 55vw, 290px);
+      height: clamp(220px, 55vw, 290px);
+      border-radius: 999px;
+      border: 10px solid var(--border);
+      background: radial-gradient(circle, var(--card-2), var(--bg));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .metro-ring.pulse {
+      transform: scale(1.04);
+      border-color: var(--accent);
+      box-shadow: 0 0 38px var(--accent-soft);
+    }
+
+    .metro-bpm-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .metro-timer {
+      font-size: clamp(44px, 11vw, 58px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+
+    .metro-cue {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .metro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .metro-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .timeline-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--muted);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .timeline-item.ok { border-left-color: var(--ok); }
+    .timeline-item.warn { border-left-color: var(--amber); }
+    .timeline-item.err { border-left-color: var(--adult); }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .row-actions .btn {
+      flex: 1 1 180px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 0 12px;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .mode-grid { grid-template-columns: repeat(2, 1fr); }
+      .options-grid { grid-template-columns: repeat(2, 1fr); }
+      .status-strip { grid-template-columns: repeat(4, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+      .config-grid { grid-template-columns: repeat(2, 1fr); }
+      .metro-layout { grid-template-columns: 1fr 1.1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      main.container { padding: 24px 20px 44px; }
+      .sim-layout { grid-template-columns: 1.05fr 1fr; align-items: start; }
+      .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-mode="adult">
+  <div class="app-shell">
+    <header class="topbar" id="topbar" style="display:none;">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div>
+            SBV Pro
+            <span class="brand-sub">AHA/AAP 2025 &bull; SAMU 192</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnSound" type="button" onclick="toggleSound()" title="Ativar ou silenciar áudio">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">Som</span>
+          </button>
+          <button class="icon-btn" type="button" onclick="logout()" title="Sair do aplicativo">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="screen active" id="screen-login">
+        <div class="login-wrap">
+          <div class="login-card">
+            <div class="login-logo" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                <path d="M12 5 9.04 11l6.24 1-2.5 5"/>
+              </svg>
+            </div>
+            <h1 class="login-title">SBV PRO</h1>
+            <p class="login-sub">Suporte Básico de Vida &mdash; Adulto &amp; Pediátrico<br>Diretrizes AHA/AAP 2025 &amp; SAMU 192</p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+              <div class="field">
+                <label for="loginUser">Login / Usuário</label>
+                <input class="input" id="loginUser" type="text" autocomplete="username" placeholder="Digite seu login" required />
+              </div>
+              <div class="field">
+                <label for="loginPass">Senha</label>
+                <div class="input-wrap">
+                  <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required />
+                  <button class="toggle-pass" type="button" onclick="togglePassVisibility()" id="togglePassBtn">Mostrar</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Entrar no Sistema</button>
+              <div class="login-error" id="loginError">Usuário ou senha incorretos. Verifique e tente novamente.</div>
+            </form>
+
+            <div class="login-foot">
+              Acesso exclusivo para treinamento educacional &bull; Áudio em nível máximo seguro (ajuste o volume pelo dispositivo)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-menu">
+        <h2 class="section-title">Painel de Treinamento</h2>
+        <p class="section-sub">Selecione o público-alvo e o modo de estudo ou prática em laboratório.</p>
+
+        <div class="audience-toggle">
+          <button class="aud-btn active-adult" id="audAdult" type="button" onclick="setAudience('adult')">
+            <div class="aud-tag">SAMU 192 &bull; Adultos</div>
+            <div class="aud-name">Adulto</div>
+            <div class="aud-desc">Sinais de puberdade ou mais &bull; 5–6 cm &bull; 30:2</div>
+          </button>
+          <button class="aud-btn" id="audPeds" type="button" onclick="setAudience('peds')">
+            <div class="aud-tag">AHA/AAP 2025 &bull; Pediátrico</div>
+            <div class="aud-name">Pediátrico</div>
+            <div class="aud-desc">Lactente (&lt; 1 ano) e Criança &bull; 30:2 ou 15:2</div>
+          </button>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card" type="button" onclick="openConfig('pcr')">
+            <span class="mode-badge">Decisão com desvios</span>
+            <div class="mode-title">Simulação Clínica (PCR + DEA)</div>
+            <div class="mode-desc">Atendimento ramificado passo a passo. Erros causam atraso ou deterioração real do paciente.</div>
+          </button>
+
+          <button class="mode-card" type="button" onclick="openConfig('ovace')">
+            <span class="mode-badge">AHA 2025 &bull; 5+5</span>
+            <div class="mode-title">Simulação OVACE (Engasgo)</div>
+            <div class="mode-desc">Treine obstrução leve vs. grave: 5 golpes + 5 compressões (lactente/criança) e Heimlich (adulto).</div>
+          </button>
+
+          <button class="mode-card" type="button" onclick="openGuide()">
+            <span class="mode-badge">Consulta rápida</span>
+            <div class="mode-title">Guia Rápido &amp; Tabela Comparativa</div>
+            <div class="mode-desc">Algoritmos, técnica de compressão, DEA com atenuador e tabela Adulto &times; Criança &times; Lactente.</div>
+          </button>
+
+          <button class="mode-card" type="button" onclick="openMetronome()">
+            <span class="mode-badge">100–120 BPM</span>
+            <div class="mode-title">Metrônomo + Cronômetro RCP</div>
+            <div class="mode-desc">Bip alto para laboratório, ciclo regressivo de 2 min, alerta de troca e pausa para análise do DEA.</div>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-config">
+        <button class="back-link" type="button" onclick="showScreen('menu')">&larr; Voltar ao Menu</button>
+        <h2 class="section-title" id="configTitle">Configurar Cenário</h2>
+        <p class="section-sub" id="configSub">Defina os parâmetros do atendimento antes de iniciar o cronômetro.</p>
+
+        <div class="config-grid">
+          <div class="card" id="cfgSubgroupCard">
+            <div class="stat-label" id="cfgSubgroupLabel">Faixa etária / Tipo</div>
+            <div class="chip-group" id="cfgSubgroupOptions"></div>
+          </div>
+
+          <div class="card">
+            <div class="stat-label">Número de socorristas</div>
+            <div class="chip-group" id="cfgRescuerOptions">
+              <button class="chip selected" type="button" onclick="selectRescuers(1, this)">1 Socorrista (30:2)</button>
+              <button class="chip" type="button" onclick="selectRescuers(2, this)">2 Socorristas</button>
+            </div>
+            <p class="aud-desc" id="cfgRescuerHint" style="margin-top:10px;">Com 2 socorristas em pediatria, a relação muda para 15:2.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="stat-label">Descrição da cena</div>
+          <p class="narrative-text" id="cfgScenePreview" style="margin-top:8px;"></p>
+        </div>
+
+        <button class="btn btn-primary" type="button" onclick="startSimulation()">Iniciar Atendimento</button>
+      </section>
+
+      <section class="screen" id="screen-sim">
+        <button class="back-link" type="button" onclick="confirmExitSim()">&larr; Encerrar e voltar ao Menu</button>
+
+        <div class="sim-layout">
+          <div class="card">
+            <div class="status-strip">
+              <div class="stat-pill">
+                <div class="stat-label">Tempo</div>
+                <div class="stat-val" id="simTime">00:00</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-label">Ciclo / Etapa</div>
+                <div class="stat-val" id="simCycle">Etapa 1</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-label">Paciente</div>
+                <div class="stat-val" id="simPatientStatus">Inconsciente</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-label">DEA</div>
+                <div class="stat-val" id="simDeaStatus">Não solicitado</div>
+              </div>
+            </div>
+
+            <div class="stability-wrap">
+              <div class="stability-head">
+                <span>Estabilidade / Qualidade da RCP</span>
+                <span id="simStabilityText">100%</span>
+              </div>
+              <div class="stability-bar">
+                <div class="stability-fill" id="simStabilityFill"></div>
+              </div>
+            </div>
+
+            <div class="narrative-box">
+              <span class="step-badge" id="simStepBadge">Cenário</span>
+              <p class="narrative-text" id="simNarrative"></p>
+            </div>
+
+            <div class="feedback-box" id="simFeedback"></div>
+          </div>
+
+          <div class="card">
+            <div class="stat-label" style="margin-bottom:10px;">Qual é a sua conduta imediata?</div>
+            <div class="options-grid" id="simOptions"></div>
+
+            <div class="sim-log">
+              <h4>Registro da sequência clínica</h4>
+              <div id="simLogList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-guide">
+        <button class="back-link" type="button" onclick="showScreen('menu')">&larr; Voltar ao Menu</button>
+        <h2 class="section-title">Guia Rápido &amp; Algoritmos</h2>
+        <p class="section-sub">Referências integradas: AHA/AAP 2025 (Pediatric BLS) e Protocolo SBV SAMU 192.</p>
+
+        <div class="tabs" id="guideTabs">
+          <button class="tab-btn active" type="button" onclick="renderGuide('adult', this)">Adulto (SAMU 192)</button>
+          <button class="tab-btn" type="button" onclick="renderGuide('child', this)">Criança (1a–puberdade)</button>
+          <button class="tab-btn" type="button" onclick="renderGuide('infant', this)">Lactente (&lt; 1 ano)</button>
+          <button class="tab-btn" type="button" onclick="renderGuide('ovace', this)">OVACE (Engasgo)</button>
+          <button class="tab-btn" type="button" onclick="renderGuide('table', this)">Tabela Comparativa</button>
+        </div>
+
+        <div class="card" id="guideContent"></div>
+      </section>
+
+      <section class="screen" id="screen-metro">
+        <button class="back-link" type="button" onclick="stopMetronome(); showScreen('menu')">&larr; Voltar ao Menu</button>
+        <h2 class="section-title">Metrônomo &amp; Cronômetro de RCP</h2>
+        <p class="section-sub">Bip sonoro alto (100–120 bpm) com alerta nos últimos 10 s do ciclo de 2 minutos.</p>
+
+        <div class="card">
+          <div class="metro-layout">
+            <div class="metro-ring-wrap">
+              <div class="metro-ring" id="metroRing">
+                <div class="metro-bpm-label" id="metroBpmDisplay">110 BPM</div>
+                <div class="metro-timer" id="metroTimer">02:00</div>
+                <div class="metro-cue" id="metroCue">Pronto para iniciar</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="stat-label">Velocidade (Frequência de Compressão)</div>
+              <div class="chip-group" style="margin-bottom:14px;">
+                <button class="chip" type="button" onclick="setMetroBpm(100, this)">100 bpm</button>
+                <button class="chip selected" type="button" onclick="setMetroBpm(110, this)">110 bpm</button>
+                <button class="chip" type="button" onclick="setMetroBpm(120, this)">120 bpm</button>
+              </div>
+
+              <div class="stat-label">Relação Compressão : Ventilação</div>
+              <div class="chip-group" style="margin-bottom:14px;">
+                <button class="chip selected" type="button" onclick="setMetroRatio(30, this)">30:2 (Adulto / 1 socorrista)</button>
+                <button class="chip" type="button" onclick="setMetroRatio(15, this)">15:2 (Pediátrico 2 soc.)</button>
+              </div>
+
+              <div class="metro-stats">
+                <div class="stat-pill">
+                  <div class="stat-label">Compressões</div>
+                  <div class="stat-val" id="metroCompCount">0</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-label">Ciclos 2 min</div>
+                  <div class="stat-val" id="metroCycleCount">1</div>
+                </div>
+                <div class="stat-pill">
+                  <div class="stat-label">Pausa DEA</div>
+                  <div class="stat-val" id="metroPauseTimer">0s</div>
+                </div>
+              </div>
+
+              <div class="metro-controls">
+                <button class="btn btn-primary" id="metroStartBtn" type="button" onclick="toggleMetronome()">Iniciar RCP</button>
+                <button class="btn btn-secondary" id="metroDeaBtn" type="button" onclick="toggleDeaPause()">Analisar / Choque</button>
+              </div>
+              <button class="btn btn-ghost" style="width:100%; margin-top:10px;" type="button" onclick="resetMetronome()">Zerar Cronômetro</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-debrief">
+        <h2 class="section-title" id="debriefTitle">Resultado do Atendimento</h2>
+        <p class="section-sub" id="debriefSub">Confira suas métricas e os desvios registrados na linha do tempo.</p>
+
+        <div class="metrics-grid">
+          <div class="card">
+            <div class="stat-label">Desempenho</div>
+            <div class="stat-val" style="font-size:24px;" id="dbScore">0%</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Tempo total</div>
+            <div class="stat-val" style="font-size:24px;" id="dbTime">00:00</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Estabilidade final</div>
+            <div class="stat-val" style="font-size:24px;" id="dbStability">100%</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Desfecho</div>
+            <div class="stat-val" style="font-size:15px;" id="dbOutcome">-</div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 10px; font-size:15px;">Linha do tempo comentada</h3>
+        <div class="timeline-grid" id="dbTimeline"></div>
+
+        <div class="row-actions">
+          <button class="btn btn-primary" type="button" onclick="openConfig(state.simType)">Tentar Novo Caso</button>
+          <button class="btn btn-secondary" type="button" onclick="showScreen('menu')">Voltar ao Menu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const AUTH_USER = "Lauep2027";
+    const AUTH_PASS = "Lauep123";
+
+    const state = {
+      audience: "adult",
+      simType: "pcr",
+      subgroup: "witnessed",
+      rescuers: 1,
+      soundOn: true,
+      currentNode: null,
+      simSeconds: 0,
+      simTimerRef: null,
+      stability: 100,
+      correctCount: 0,
+      totalDecisions: 0,
+      log: [],
+      metroBpm: 110,
+      metroRatio: 30,
+      metroRunning: false,
+      metroDeaPaused: false,
+      metroTickRef: null,
+      metroSecRef: null,
+      metroPauseRef: null,
+      metroRemaining: 120,
+      metroCompCount: 0,
+      metroCycle: 1,
+      metroPauseSec: 0
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.08, type = "sine", gainPeak = 0.9) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function sndOk() {
+      playTone(784, 0.09, "triangle", 0.85);
+      setTimeout(() => playTone(1046, 0.14, "triangle", 0.85), 90);
+    }
+    function sndWarn() {
+      playTone(440, 0.14, "sawtooth", 0.72);
+      setTimeout(() => playTone(370, 0.16, "sawtooth", 0.72), 140);
+    }
+    function sndErr() {
+      playTone(220, 0.22, "sawtooth", 0.85);
+      setTimeout(() => playTone(165, 0.28, "sawtooth", 0.85), 180);
+    }
+    function sndBeat(accent = false) {
+      playTone(accent ? 1320 : 980, accent ? 0.1 : 0.06, "square", accent ? 0.95 : 0.85);
+    }
+    function sndDeaAlert() {
+      playTone(880, 0.12, "square", 0.9);
+      setTimeout(() => playTone(880, 0.12, "square", 0.9), 180);
+      setTimeout(() => playTone(1174, 0.2, "square", 0.95), 360);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById("soundIcon").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = state.soundOn ? "Som" : "Mudo";
+      document.getElementById("btnSound").classList.toggle("muted", !state.soundOn);
+      if (state.soundOn) playTone(880, 0.06, "triangle", 0.8);
+    }
+
+    function togglePassVisibility() {
+      const input = document.getElementById("loginPass");
+      const btn = document.getElementById("togglePassBtn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Ocultar";
+      } else {
+        input.type = "password";
+        btn.textContent = "Mostrar";
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      getAudioCtx();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      const err = document.getElementById("loginError");
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        err.style.display = "none";
+        sessionStorage.setItem("sbv_auth", "1");
+        document.getElementById("topbar").style.display = "block";
+        sndOk();
+        showScreen("menu");
+      } else {
+        err.style.display = "block";
+        sndErr();
+      }
+    }
+
+    function logout() {
+      stopMetronome();
+      clearInterval(state.simTimerRef);
+      sessionStorage.removeItem("sbv_auth");
+      document.getElementById("topbar").style.display = "none";
+      document.getElementById("loginPass").value = "";
+      showScreen("login");
+    }
+
+    function showScreen(name) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + name).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setAudience(aud) {
+      state.audience = aud;
+      document.body.dataset.mode = aud;
+      document.getElementById("audAdult").classList.toggle("active-adult", aud === "adult");
+      document.getElementById("audPeds").classList.toggle("active-peds", aud === "peds");
+      playTone(aud === "adult" ? 660 : 880, 0.06, "triangle", 0.75);
+    }
+
+    function openConfig(type) {
+      state.simType = type;
+      const subWrap = document.getElementById("cfgSubgroupOptions");
+      const subLabel = document.getElementById("cfgSubgroupLabel");
+      subWrap.innerHTML = "";
+
+      if (state.audience === "adult") {
+        document.getElementById("configTitle").textContent = type === "pcr" ? "PCR Adulto (SAMU 192)" : "OVACE Adulto (SAMU 192)";
+        document.getElementById("configSub").textContent = "Protocolos BC3, BC5 e BC9 do Ministério da Saúde.";
+        if (type === "pcr") {
+          subLabel.textContent = "Tipo de ocorrência";
+          state.subgroup = "witnessed";
+          subWrap.innerHTML = `
+            <button class="chip selected" type="button" onclick="selectSubgroup('witnessed', this)">PCR testemunhada</button>
+            <button class="chip" type="button" onclick="selectSubgroup('unwitnessed', this)">Não testemunhada</button>
+          `;
+        } else {
+          subLabel.textContent = "Gravidade inicial";
+          state.subgroup = "severe";
+          subWrap.innerHTML = `
+            <button class="chip selected" type="button" onclick="selectSubgroup('severe', this)">Obstrução grave</button>
+            <button class="chip" type="button" onclick="selectSubgroup('mild', this)">Obstrução leve</button>
+          `;
+        }
+      } else {
+        document.getElementById("configTitle").textContent = type === "pcr" ? "PCR Pediátrica (AHA/AAP 2025)" : "OVACE Pediátrico (AHA/AAP 2025)";
+        document.getElementById("configSub").textContent = "Atualização AHA/AAP 2025: sem técnica de 2 dedos; 5+5 no OVACE grave.";
+        subLabel.textContent = "Faixa etária pediátrica";
+        state.subgroup = "infant";
+        subWrap.innerHTML = `
+          <button class="chip selected" type="button" onclick="selectSubgroup('infant', this)">Lactente (&lt; 1 ano)</button>
+          <button class="chip" type="button" onclick="selectSubgroup('child', this)">Criança (1a até puberdade)</button>
+        `;
+      }
+
+      state.rescuers = 1;
+      const resBtns = document.querySelectorAll("#cfgRescuerOptions .chip");
+      resBtns[0].classList.add("selected");
+      resBtns[1].classList.remove("selected");
+      updateConfigPreview();
+      showScreen("config");
+    }
+
+    function selectSubgroup(val, el) {
+      state.subgroup = val;
+      document.querySelectorAll("#cfgSubgroupOptions .chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      updateConfigPreview();
+    }
+
+    function selectRescuers(num, el) {
+      state.rescuers = num;
+      document.querySelectorAll("#cfgRescuerOptions .chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      updateConfigPreview();
+    }
+
+    function updateConfigPreview() {
+      const hint = document.getElementById("cfgRescuerHint");
+      const prev = document.getElementById("cfgScenePreview");
+      if (state.audience === "peds") {
+        hint.textContent = state.rescuers === 2
+          ? "2 socorristas em pediatria: usar relação 15:2."
+          : "1 socorrista em pediatria: usar relação 30:2.";
+      } else {
+        hint.textContent = "Em adultos, a relação permanece 30:2 com 1 ou 2 socorristas.";
+      }
+
+      if (state.simType === "pcr" && state.audience === "adult") {
+        prev.textContent = state.subgroup === "witnessed"
+          ? "Você está em uma praça movimentada. Um adulto colapsa subitamente à sua frente e não responde. Cena aparentemente segura."
+          : "Você encontra um adulto caído no chão de um corredor. Sem resposta ao chamado. Tempo de colapso desconhecido.";
+      } else if (state.simType === "pcr" && state.audience === "peds") {
+        prev.textContent = state.subgroup === "infant"
+          ? "Um lactente (< 1 ano) é encontrado imóvel e arresponsivo no berço. Respiração ausente/anormal."
+          : "Uma criança (6 anos) é encontrada inconsciente no pátio da escola após brincar. Cena segura.";
+      } else if (state.simType === "ovace" && state.audience === "adult") {
+        prev.textContent = state.subgroup === "severe"
+          ? "Em um restaurante, um adulto leva as mãos ao pescoço, não consegue falar nem tossir e apresenta cianose labial."
+          : "Um adulto engasgou com alimento, mas consegue tossir com força e emitir sons.";
+      } else {
+        prev.textContent = state.subgroup === "infant"
+          ? "Um lactente (< 1 ano) engasgou com líquido/objeto: não consegue chorar, tosse fraca e cianose progressiva."
+          : "Uma criança (4 anos) engasgou com alimento: silêncio súbito, incapacidade de falar e dificuldade respiratória grave.";
+      }
+    }
+
+    function buildScenario() {
+      const isPeds = state.audience === "peds";
+      const isInfant = state.subgroup === "infant";
+      const ratioCorrect = isPeds && state.rescuers === 2 ? "15:2" : "30:2";
+      const ratioWrong = ratioCorrect === "15:2" ? "30:2" : "15:2";
+
+      if (state.simType === "ovace") {
+        if (!isPeds) {
+          return {
+            start: {
+              badge: "OVACE Adulto • Etapa 1",
+              patient: state.subgroup === "mild" ? "Consciente / tosse eficaz" : "Obstrução grave",
+              dea: "Não indicado",
+              text: state.subgroup === "mild"
+                ? "O adulto está consciente, agitado, mas consegue falar e tossir vigorosamente. Qual é a conduta correta (SAMU 192 — BC3)?"
+                : "O adulto está consciente, leva as mãos ao pescoço, não consegue falar nem emitir sons (tosse silenciosa). Qual é a conduta imediata (SAMU 192 — BC3)?",
+              options: state.subgroup === "mild" ? [
+                { text: "Acalmar, incentivar tosse vigorosa e monitorar continuamente", type: "ok", next: "ovace_adult_end", fb: "Correto! Na obstrução leve não se realizam manobras de desobstrução; incentive a tosse e vigie piora." },
+                { text: "Aplicar imediatamente a manobra de Heimlich", type: "warn", time: 15, stab: -15, next: "ovace_adult_end", fb: "Desvio: na obstrução leve não se interfere com compressões abdominais." },
+                { text: "Dar água ou bater nas costas com força sentado", type: "warn", time: 20, stab: -20, next: "ovace_adult_unresp", fb: "Conduta inadequada! A obstrução progrediu e o paciente perdeu a consciência." },
+                { text: "Fazer varredura digital às cegas na garganta", type: "err", time: 25, stab: -35, next: "ovace_adult_unresp", fb: "Erro grave! Varredura às cegas pode empurrar o objeto mais profundamente." }
+              ] : [
+                { text: "Executar manobra de Heimlich (compressões abdominais em 'J') até desobstruir ou perder a consciência", type: "ok", next: "ovace_adult_unresp", fb: "Correto! Compressões abdominais rápidas para dentro e para cima (em gestantes/obesos, usar o esterno)." },
+                { text: "Pedir para ele beber água e aguardar melhorar", type: "warn", time: 25, stab: -25, next: "ovace_adult_unresp", fb: "Atraso crítico! O paciente ficou cianótico e evoluiu para irresponsividade." },
+                { text: "Realizar varredura digital às cegas na cavidade oral", type: "err", time: 25, stab: -35, next: "ovace_adult_unresp", fb: "Erro! Nunca faça varredura às cegas." },
+                { text: "Deitar o paciente e apenas observar", type: "err", time: 30, stab: -40, next: "ovace_adult_unresp", fb: "Erro grave! A hipóxia se agravou rapidamente." }
+              ]
+            },
+            ovace_adult_unresp: {
+              badge: "Desvio / Agravamento • Etapa 2",
+              patient: "Irresponsivo",
+              dea: "Solicitar DEA/192",
+              text: "O paciente tornou-se irresponsivo e está em superfície rígida. Como proceder agora?",
+              options: [
+                { text: "Acionar SAMU 192/DEA e iniciar compressões torácicas; antes de ventilar, inspecionar a boca e remover apenas objeto visível", type: "ok", next: "END_OK", fb: "Correto! Em OVACE grave que fica irresponsivo, inicie RCP pelas compressões." },
+                { text: "Continuar fazendo Heimlich com o paciente caído no chão", type: "warn", time: 20, stab: -25, next: "END_WARN", fb: "Desvio: paciente irresponsivo requer RCP em superfície rígida." },
+                { text: "Checar pulso carotídeo por 20 segundos antes de agir", type: "warn", time: 20, stab: -20, next: "END_WARN", fb: "Atraso na perfusão! Não retarde o início das compressões." },
+                { text: "Fazer varredura digital às cegas novamente", type: "err", time: 20, stab: -40, next: "END_FAIL", fb: "Erro crítico: trauma e aprofundamento do corpo estranho." }
+              ]
+            },
+            ovace_adult_end: {
+              badge: "Reavaliação • Etapa 2",
+              patient: "Tosse eficaz / Estável",
+              dea: "Não indicado",
+              text: "O paciente eliminou o alimento com a tosse e respira normalmente. Qual é o próximo passo?",
+              options: [
+                { text: "Manter monitorização, acalmar o paciente e orientar/passar dados à Regulação se necessário", type: "ok", next: "END_OK", fb: "Excelente! Caso conduzido conforme SAMU 192." },
+                { text: "Iniciar compressões torácicas por precaução", type: "err", time: 10, stab: -30, next: "END_WARN", fb: "Não há indicação de RCP em paciente consciente." },
+                { text: "Deixar o paciente sozinho imediatamente", type: "warn", time: 10, stab: -15, next: "END_WARN", fb: "Sempre reavalie a respiração após o episódio." },
+                { text: "Oferecer grande volume de líquido gelado rápido", type: "warn", time: 10, stab: -10, next: "END_WARN", fb: "Evite forçar ingestão logo após o engasgo." }
+              ]
+            }
+          };
+        }
+
+        return {
+          start: {
+            badge: `OVACE ${isInfant ? "Lactente" : "Criança"} • AHA 2025`,
+            patient: "Obstrução grave",
+            dea: "Acionar emergência",
+            text: isInfant
+              ? "Lactente (< 1 ano) responsivo com sinais de OVACE grave. Qual é a sequência recomendada pela AHA/AAP 2025?"
+              : "Criança (4 anos) responsiva com sinais de OVACE grave. Qual é a sequência recomendada pela AHA/AAP 2025?",
+            options: isInfant ? [
+              { text: "Ciclos de 5 golpes nas costas alternados com 5 compressões torácicas (calcanhar de 1 mão; NÃO fazer abdominal)", type: "ok", next: "ovace_peds_unresp", fb: "Exato! AHA/AAP 2025: 5 golpes nas costas + 5 compressões torácicas (sem compressão abdominal)." },
+              { text: "Aplicar 5 compressões abdominais (Heimlich) no lactente", type: "err", time: 20, stab: -35, next: "ovace_peds_unresp", fb: "Erro grave! Compressões abdominais NÃO são recomendadas em lactentes." },
+              { text: "Fazer varredura digital às cegas na boca", type: "err", time: 20, stab: -35, next: "ovace_peds_unresp", fb: "Erro (Class 3: Harm)! Não faça varredura às cegas." },
+              { text: "Apenas aguardar o serviço de emergência chegar", type: "err", time: 30, stab: -40, next: "ovace_peds_unresp", fb: "Atraso crítico! O lactente evoluiu para irresponsividade." }
+            ] : [
+              { text: "Ciclos de 5 golpes nas costas alternados com 5 compressões abdominais", type: "ok", next: "ovace_peds_unresp", fb: "Exato! AHA/AAP 2025: 5 golpes nas costas + 5 compressões abdominais." },
+              { text: "Fazer apenas compressões torácicas com 2 dedos", type: "warn", time: 20, stab: -25, next: "ovace_peds_unresp", fb: "Desvio: técnica inadequada." },
+              { text: "Varredura digital às cegas para tentar puxar o objeto", type: "err", time: 20, stab: -35, next: "ovace_peds_unresp", fb: "Erro (Class 3: Harm)! Não realize varredura às cegas." },
+              { text: "Apenas incentivar a tosse mesmo sem emissão de som", type: "warn", time: 25, stab: -30, next: "ovace_peds_unresp", fb: "Na obstrução grave, aguardar piora o quadro." }
+            ]
+          },
+          ovace_peds_unresp: {
+            badge: "Desvio / Agravamento • Etapa 2",
+            patient: "Irresponsivo",
+            dea: "Solicitar DEA",
+            text: `A vítima (${isInfant ? "lactente" : "criança"}) ficou irresponsiva! Qual é a conduta imediata segundo a AHA/AAP 2025?`,
+            options: [
+              { text: "Iniciar RCP imediatamente pelas compressões torácicas (SEM checar pulso) e checar objeto visível antes das ventilações", type: "ok", next: "END_OK", fb: "Perfeito! Inicie RCP imediatamente sem checar pulso." },
+              { text: "Checar pulso por 10 a 15 segundos antes de comprimir", type: "warn", time: 20, stab: -20, next: "END_WARN", fb: "Desvio: não checar pulso quando OVACE grave evolui para irresponsividade." },
+              { text: "Realizar varredura digital às cegas antes de comprimir", type: "err", time: 20, stab: -35, next: "END_FAIL", fb: "Erro grave (Class 3: Harm)." },
+              { text: "Continuar tentando golpes nas costas no colo", type: "warn", time: 25, stab: -30, next: "END_WARN", fb: "Desvio: superfície firme e RCP imediata." }
+            ]
+          }
+        };
+      }
+
+      return {
+        start: {
+          badge: "Etapa 1 • Segurança e Reconhecimento",
+          patient: "Arresponsivo",
+          dea: "Não solicitado",
+          text: isPeds
+            ? `Você encontra ${isInfant ? "um lactente (< 1 ano)" : "uma criança"} imóvel e sem resposta. A cena é segura. Qual é o próximo passo imediato?`
+            : "Você encontra um adulto caído e arresponsivo. A cena está segura. Qual é a sua primeira ação?",
+          options: [
+            { text: "Acionar ajuda / SAMU 192, solicitar DEA e avaliar respiração + pulso central simultaneamente (máx. 10 s)", type: "ok", next: "step2_cpr", fb: "Correto! Reconhecimento rápido, acionamento de ajuda/DEA e checagem simultânea (máx. 10 s)." },
+            { text: "Checar pulso por 20 segundos para ter certeza antes de pedir ajuda", type: "warn", time: 25, stab: -20, next: "step2_cpr", fb: "Desvio por atraso! Máximo de 10 segundos." },
+            { text: "Aguardar o paciente acordar e aplicar oxigênio em cateter nasal", type: "err", time: 30, stab: -35, next: "step2_cpr", fb: "Erro crítico! Atraso no reconhecimento da PCR." },
+            { text: "Iniciar compressões sem pedir ajuda ou DEA", type: "warn", time: 15, stab: -15, next: "step2_cpr", fb: "Desvio: acione o 192 e providencie o DEA." }
+          ]
+        },
+        step2_cpr: {
+          badge: `Etapa 2 • Início da RCP (${state.rescuers} socorrista${state.rescuers > 1 ? "s" : ""})`,
+          patient: "PCR confirmada",
+          dea: "A caminho",
+          text: isPeds
+            ? `Sem pulso definido e respiração ausente/gasping. Qual relação compressão:ventilação e técnica você usa para ${isInfant ? "lactente (< 1 ano)" : "criança"}?`
+            : "Sem pulso carotídeo e sem respiração normal (gasping). Como iniciar a RCP no adulto (SAMU 192)?",
+          options: isPeds ? [
+            { text: `Relação ${ratioCorrect}, 100–120/min, ${isInfant ? "1 mão ou 2 polegares envolvendo o tórax (~4 cm)" : "1 ou 2 mãos (~5 cm)"}`, type: "ok", next: "step3_dea", fb: `Correto! AHA/AAP 2025: ${ratioCorrect}. Técnica de 2 dedos eliminada em lactentes.` },
+            { text: `Relação ${ratioWrong}, 100–120/min`, type: "warn", time: 15, stab: -18, next: "step3_dea", fb: `Desvio: com ${state.rescuers} socorrista(s), a relação correta é ${ratioCorrect}.` },
+            ...(isInfant ? [
+              { text: "Técnica dos 2 dedos sobre o esterno com 90/min", type: "err", time: 20, stab: -30, next: "step3_dea", fb: "Desatualizado! A AHA/AAP 2025 eliminou a técnica de 2 dedos em lactentes." }
+            ] : [
+              { text: "Comprimir rápido (> 140/min) e superficial para evitar fratura", type: "err", time: 20, stab: -30, next: "step3_dea", fb: "Erro! Frequência acima de 120/min e baixa profundidade reduzem o débito cardíaco." }
+            ]),
+            { text: "Fazer apenas ventilações sem comprimir o tórax", type: "err", time: 25, stab: -35, next: "step3_dea", fb: "Erro crítico! Sem pulso, inicie compressões." }
+          ] : [
+            { text: "30:2, 100–120/min, profundidade 5–6 cm, retorno completo e pausa < 10 s", type: "ok", next: "step3_dea", fb: "Perfeito! Alta qualidade de RCP conforme SAMU 192." },
+            { text: "15:2, 100–120/min, profundidade de 3 cm", type: "warn", time: 15, stab: -20, next: "step3_dea", fb: "Desvio: no adulto a relação é 30:2 e profundidade 5–6 cm." },
+            { text: "Realizar apenas ventilações de resgate (1 a cada 5–6 s)", type: "err", time: 25, stab: -35, next: "step3_dea", fb: "Erro crítico! Sem pulso exige compressões." },
+            { text: "Comprimir sem deixar o tórax retornar para manter pressão", type: "warn", time: 15, stab: -20, next: "step3_dea", fb: "Desvio: permita retorno completo do tórax." }
+          ]
+        },
+        step3_dea: {
+          badge: "Etapa 3 • Chegada do DEA",
+          patient: "PCR em andamento",
+          dea: "Disponível",
+          text: isPeds
+            ? "O DEA chegou com pás/atenuador pediátrico! O que você faz agora?"
+            : "O DEA chegou à cena! Qual é a conduta correta?",
+          options: [
+            { text: isPeds
+                ? "Instalar pás pediátricas/atenuador (ou adulto sem se encostar), analisar e aplicar 1 choque se indicado, retomando RCP imediata"
+                : "Instalar pás no tórax seco sem atrasar, analisar, afastar todos se choque indicado e reiniciar RCP imediatamente",
+              type: "ok", next: "END_OK", fb: "Excelente! Choque único precoce seguido de retorno imediato às compressões." },
+            { text: "Aplicar 3 choques sequenciais antes de retomar as compressões", type: "warn", time: 20, stab: -25, next: "END_WARN", fb: "Desvio: choque único seguido de RCP imediata." },
+            { text: "Esperar mais 2 minutos de compressões com o DEA desligado ao lado", type: "warn", time: 30, stab: -25, next: "END_WARN", fb: "Desvio por atraso: use o DEA assim que disponível." },
+            { text: "Disparar o choque sem afastar a equipe do paciente", type: "err", time: 10, stab: -45, next: "END_FAIL", fb: "Erro crítico de segurança!" }
+          ]
+        }
+      };
+    }
+
+    function startSimulation() {
+      getAudioCtx();
+      state.scenarioMap = buildScenario();
+      state.currentNode = "start";
+      state.simSeconds = 0;
+      state.stability = 100;
+      state.correctCount = 0;
+      state.totalDecisions = 0;
+      state.log = [];
+
+      clearInterval(state.simTimerRef);
+      state.simTimerRef = setInterval(() => {
+        state.simSeconds++;
+        document.getElementById("simTime").textContent = formatMMSS(state.simSeconds);
+      }, 1000);
+
+      renderSimNode();
+      showScreen("sim");
+    }
+
+    function renderSimNode() {
+      const node = state.scenarioMap[state.currentNode];
+      if (!node) return;
+      document.getElementById("simTime").textContent = formatMMSS(state.simSeconds);
+      document.getElementById("simCycle").textContent = node.badge.split("•")[0].trim();
+      document.getElementById("simPatientStatus").textContent = node.patient;
+      document.getElementById("simDeaStatus").textContent = node.dea;
+      document.getElementById("simStepBadge").textContent = node.badge;
+      document.getElementById("simNarrative").textContent = node.text;
+      updateStabilityUI();
+
+      const fb = document.getElementById("simFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      const optWrap = document.getElementById("simOptions");
+      optWrap.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      node.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.type = "button";
+        b.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+        b.onclick = () => chooseOption(opt);
+        optWrap.appendChild(b);
+      });
+
+      renderSimLog();
+    }
+
+    function chooseOption(opt) {
+      state.totalDecisions++;
+      const fb = document.getElementById("simFeedback");
+      if (opt.type === "ok") {
+        state.correctCount++;
+        fb.className = "feedback-box ok";
+        sndOk();
+      } else if (opt.type === "warn") {
+        state.simSeconds += opt.time || 15;
+        state.stability = Math.max(0, state.stability + (opt.stab || -15));
+        fb.className = "feedback-box warn";
+        sndWarn();
+      } else {
+        state.simSeconds += opt.time || 20;
+        state.stability = Math.max(0, state.stability + (opt.stab || -35));
+        fb.className = "feedback-box err";
+        sndErr();
+      }
+
+      fb.textContent = opt.fb;
+      state.log.push({ time: formatMMSS(state.simSeconds), type: opt.type, choice: opt.text, note: opt.fb });
+      updateStabilityUI();
+      renderSimLog();
+
+      document.querySelectorAll("#simOptions .opt-btn").forEach(btn => btn.disabled = true);
+
+      setTimeout(() => {
+        if (opt.next.startsWith("END_")) finishSimulation(opt.next);
+        else {
+          state.currentNode = opt.next;
+          renderSimNode();
+        }
+      }, 1500);
+    }
+
+    function updateStabilityUI() {
+      const fill = document.getElementById("simStabilityFill");
+      const txt = document.getElementById("simStabilityText");
+      fill.style.width = state.stability + "%";
+      txt.textContent = state.stability + "%";
+      if (state.stability >= 75) fill.style.background = "var(--ok)";
+      else if (state.stability >= 45) fill.style.background = "var(--amber)";
+      else fill.style.background = "var(--adult)";
+    }
+
+    function renderSimLog() {
+      const wrap = document.getElementById("simLogList");
+      if (!state.log.length) {
+        wrap.innerHTML = `<div class="log-item" style="color:var(--muted);">Aguardando primeira decisão...</div>`;
+        return;
+      }
+      wrap.innerHTML = state.log.map(i => `
+        <div class="log-item">
+          <strong>[${i.time}] ${i.type === "ok" ? "✓" : i.type === "warn" ? "⚠" : "✕"}</strong> ${i.choice}
+        </div>
+      `).join("");
+    }
+
+    function confirmExitSim() {
+      clearInterval(state.simTimerRef);
+      showScreen("menu");
+    }
+
+    function finishSimulation(outcome) {
+      clearInterval(state.simTimerRef);
+      const pct = state.totalDecisions ? Math.round((state.correctCount / state.totalDecisions) * 100) : 0;
+      document.getElementById("dbScore").textContent = pct + "%";
+      document.getElementById("dbTime").textContent = formatMMSS(state.simSeconds);
+      document.getElementById("dbStability").textContent = state.stability + "%";
+
+      const mapOut = {
+        END_OK: "Conduta adequada",
+        END_WARN: "Concluído com desvios",
+        END_FAIL: "Falha crítica na cena"
+      };
+      document.getElementById("dbOutcome").textContent = mapOut[outcome] || "Concluído";
+
+      document.getElementById("dbTimeline").innerHTML = state.log.map(i => `
+        <div class="timeline-item ${i.type}">
+          <strong>[${i.time}] ${i.choice}</strong><br>
+          <span style="color:var(--muted);">${i.note}</span>
+        </div>
+      `).join("");
+
+      showScreen("debrief");
+    }
+
+    const GUIDE_DATA = {
+      adult: [
+        { q: "1. Segurança da cena e responsividade (SAMU 192 — BC1/BC5)", a: "Avaliar os 3S (cena, paciente e biossegurança). Acionar SAMU 192 e pedir DEA." },
+        { q: "2. Respiração e pulso (máx. 10 s)", a: "Checar simultaneamente respiração/gasping e pulso carotídeo em até 10 s. Com pulso e sem respiração: 1 vent. a cada 5–6 s (10–12/min — SAMU 192)." },
+        { q: "3. Compressões e ventilações (BC5)", a: "30:2, 100–120/min, 5–6 cm, retorno completo, pausas < 10 s. Trocar socorrista a cada 2 min." },
+        { q: "4. Uso do DEA", a: "Instalar no tórax seco assim que disponível; choque único se indicado e retorno imediato às compressões." }
+      ],
+      child: [
+        { q: "1. Faixa etária (AHA/AAP 2025)", a: "~1 ano até sinais de puberdade." },
+        { q: "2. Relação compressão : ventilação", a: "1 socorrista: 30:2 | 2 socorristas: 15:2. Com pulso e respiração inadequada: 1 vent. a cada 2–3 s (20–30/min)." },
+        { q: "3. Técnica de compressão", a: "1/3 do diâmetro AP (~5 cm), 1 ou 2 mãos, 100–120/min." },
+        { q: "4. DEA pediátrico", a: "Usar atenuador/pás pediátricas (< 8 anos) se disponível." }
+      ],
+      infant: [
+        { q: "1. Atualização chave AHA/AAP 2025", a: "Técnica dos 2 dedos ELIMINADA. Usar 1 mão (calcanhar) ou 2 polegares envolvendo o tórax." },
+        { q: "2. Profundidade e frequência", a: "1/3 do diâmetro AP (~4 cm), 100–120/min, retorno completo." },
+        { q: "3. Relação e ventilação", a: "1 socorrista: 30:2 | 2 socorristas: 15:2. Resgate: 1 vent. a cada 2–3 s (20–30/min)." },
+        { q: "4. DEA no lactente", a: "Atenuador pediátrico se disponível; posição ântero-posterior ou sem encostar as pás." }
+      ],
+      ovace: [
+        { q: "Lactente (< 1 ano) — AHA/AAP 2025", a: "Grave: 5 golpes nas costas + 5 compressões torácicas (NÃO fazer abdominal)." },
+        { q: "Criança (1a–puberdade) — AHA/AAP 2025", a: "Grave: 5 golpes nas costas + 5 compressões abdominais." },
+        { q: "Adulto — SAMU 192 (BC3)", a: "Grave: Heimlich (ou compressões no esterno em gestantes/obesos)." },
+        { q: "Irresponsivo", a: "Iniciar RCP pelas compressões; remover apenas objeto visível; nunca fazer varredura às cegas." }
+      ]
+    };
+
+    function openGuide() {
+      const first = document.querySelector("#guideTabs .tab-btn");
+      document.querySelectorAll("#guideTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      first.classList.add("active");
+      renderGuide("adult", first);
+      showScreen("guide");
+    }
+
+    function renderGuide(tab, el) {
+      document.querySelectorAll("#guideTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      const wrap = document.getElementById("guideContent");
+
+      if (tab === "table") {
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parâmetro</th>
+                  <th>Adulto (SAMU 192)</th>
+                  <th>Criança (AHA 2025)</th>
+                  <th>Lactente &lt; 1 ano (AHA 2025)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Relação C:V</strong></td><td>30:2 (1 ou 2 soc.)</td><td>30:2 (1 soc.) / 15:2 (2 soc.)</td><td>30:2 (1 soc.) / 15:2 (2 soc.)</td></tr>
+                <tr><td><strong>Frequência</strong></td><td>100–120/min</td><td>100–120/min</td><td>100–120/min</td></tr>
+                <tr><td><strong>Profundidade</strong></td><td>5 a 6 cm</td><td>1/3 AP (~5 cm)</td><td>1/3 AP (~4 cm)</td></tr>
+                <tr><td><strong>Técnica</strong></td><td>2 mãos entrelaçadas</td><td>1 ou 2 mãos</td><td>1 mão ou 2 polegares (sem 2 dedos)</td></tr>
+                <tr><td><strong>Resgate (c/ pulso)</strong></td><td>1 vent. / 5–6 s (10–12/min)</td><td>1 vent. / 2–3 s (20–30/min)</td><td>1 vent. / 2–3 s (20–30/min)</td></tr>
+                <tr><td><strong>OVACE grave</strong></td><td>Heimlich (ou esterno)</td><td>5 golpes costas + 5 abdominais</td><td>5 golpes costas + 5 torácicas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      const items = GUIDE_DATA[tab] || [];
+      wrap.innerHTML = items.map((it, idx) => `
+        <div class="accordion-item ${idx === 0 ? "open" : ""}">
+          <button class="accordion-head" type="button" onclick="this.parentElement.classList.toggle('open')">
+            <span>${it.q}</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="accordion-body">${it.a}</div>
+        </div>
+      `).join("");
+    }
+
+    function openMetronome() {
+      document.getElementById("metroBpmDisplay").textContent = state.metroBpm + " BPM";
+      document.getElementById("metroTimer").textContent = formatMMSS(state.metroRemaining);
+      showScreen("metro");
+    }
+
+    function setMetroBpm(bpm, el) {
+      state.metroBpm = bpm;
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      document.getElementById("metroBpmDisplay").textContent = bpm + " BPM";
+      if (state.metroRunning && !state.metroDeaPaused) restartBeatLoop();
+    }
+
+    function setMetroRatio(ratio, el) {
+      state.metroRatio = ratio;
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function restartBeatLoop() {
+      clearInterval(state.metroTickRef);
+      const ms = Math.round(60000 / state.metroBpm);
+      state.metroTickRef = setInterval(() => {
+        state.metroCompCount++;
+        const isCycleEnd = state.metroCompCount % state.metroRatio === 0;
+        sndBeat(isCycleEnd);
+        document.getElementById("metroCompCount").textContent = state.metroCompCount;
+        const ring = document.getElementById("metroRing");
+        ring.classList.add("pulse");
+        setTimeout(() => ring.classList.remove("pulse"), 90);
+        document.getElementById("metroCue").textContent = isCycleEnd
+          ? "2 VENTILAÇÕES!"
+          : `Comprindo (${state.metroRatio}:2)`;
+      }, ms);
+    }
+
+    function toggleMetronome() {
+      getAudioCtx();
+      if (state.metroRunning) {
+        stopMetronome();
+      } else {
+        state.metroRunning = true;
+        state.metroDeaPaused = false;
+        clearInterval(state.metroPauseRef);
+        document.getElementById("metroStartBtn").textContent = "Pausar RCP";
+        document.getElementById("metroCue").textContent = "COMPRIMA 100–120/min";
+        restartBeatLoop();
+        clearInterval(state.metroSecRef);
+        state.metroSecRef = setInterval(() => {
+          if (state.metroRemaining > 0) {
+            state.metroRemaining--;
+            document.getElementById("metroTimer").textContent = formatMMSS(state.metroRemaining);
+            if (state.metroRemaining === 10) {
+              sndDeaAlert();
+              document.getElementById("metroCue").textContent = "10 s — Prepare troca / DEA!";
+            }
+          } else {
+            sndDeaAlert();
+            state.metroCycle++;
+            state.metroRemaining = 120;
+            document.getElementById("metroCycleCount").textContent = state.metroCycle;
+          }
+        }, 1000);
+      }
+    }
+
+    function toggleDeaPause() {
+      if (!state.metroDeaPaused) {
+        clearInterval(state.metroTickRef);
+        clearInterval(state.metroSecRef);
+        state.metroRunning = false;
+        state.metroDeaPaused = true;
+        state.metroPauseSec = 0;
+        sndDeaAlert();
+        document.getElementById("metroStartBtn").textContent = "Retomar RCP";
+        document.getElementById("metroCue").textContent = "DEA analisando — Afaste todos!";
+        clearInterval(state.metroPauseRef);
+        state.metroPauseRef = setInterval(() => {
+          state.metroPauseSec++;
+          document.getElementById("metroPauseTimer").textContent = state.metroPauseSec + "s";
+          if (state.metroPauseSec === 10) sndErr();
+        }, 1000);
+      } else {
+        state.metroDeaPaused = false;
+        clearInterval(state.metroPauseRef);
+        toggleMetronome();
+      }
+    }
+
+    function stopMetronome() {
+      state.metroRunning = false;
+      clearInterval(state.metroTickRef);
+      clearInterval(state.metroSecRef);
+      clearInterval(state.metroPauseRef);
+      const btn = document.getElementById("metroStartBtn");
+      if (btn) btn.textContent = "Iniciar RCP";
+    }
+
+    function resetMetronome() {
+      stopMetronome();
+      state.metroDeaPaused = false;
+      state.metroRemaining = 120;
+      state.metroCompCount = 0;
+      state.metroCycle = 1;
+      state.metroPauseSec = 0;
+      document.getElementById("metroTimer").textContent = "02:00";
+      document.getElementById("metroCompCount").textContent = "0";
+      document.getElementById("metroCycleCount").textContent = "1";
+      document.getElementById("metroPauseTimer").textContent = "0s";
+      document.getElementById("metroCue").textContent = "Pronto para iniciar";
+    }
+
+    function formatMMSS(total) {
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    if (sessionStorage.getItem("sbv_auth") === "1") {
+      document.getElementById("topbar").style.display = "block";
+      showScreen("menu");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
