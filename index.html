@@ -144,10 +144,10 @@
 
       <section class="screen" id="screen-menu">
         <h2 class="section-title">Escolha o Módulo de Treinamento</h2>
-        <p class="section-sub">O protocolo só é exibido após você identificar o quadro na avaliação.</p>
+        <p class="section-sub">O protocolo só é exibido após você identificar os sinais vitais na avaliação.</p>
         <div class="entry-grid">
           <button class="entry-card" type="button" onclick="openTopic('adult')"><span class="entry-tag">Módulo 01</span><div class="entry-title">SBV Adulto</div><div class="entry-desc">PCR (CABD), PR (AB) e gestante.</div><span class="entry-cta">Ver casos &rarr;</span></button>
-          <button class="entry-card" type="button" onclick="openTopic('peds')"><span class="entry-tag">Módulo 02</span><div class="entry-title">SBV Pediátrico</div><div class="entry-desc">Lactente (29d–1a) e criança; presenciado vs. não presenciado.</div><span class="entry-cta">Ver casos &rarr;</span></button>
+          <button class="entry-card" type="button" onclick="openTopic('peds')"><span class="entry-tag">Módulo 02</span><div class="entry-title">SBV Pediátrico</div><div class="entry-desc">Lactente (braquial) e criança (carotídeo); presenciado vs. não presenciado.</div><span class="entry-cta">Ver casos &rarr;</span></button>
           <button class="entry-card" type="button" onclick="openTopic('ovace')"><span class="entry-tag">Módulo 03</span><div class="entry-title">OVACE &amp; Afogamento</div><div class="entry-desc">5/5 antes do 192, gestante, lactente e resgate (193).</div><span class="entry-cta">Ver casos &rarr;</span></button>
           <button class="entry-card" type="button" onclick="startRandom10()"><span class="entry-tag">Módulo 04</span><div class="entry-title">10 Casos Aleatórios</div><div class="entry-desc">Mistura de adulto, pediátrico, OVACE e afogamento.</div><span class="entry-cta">Iniciar &rarr;</span></button>
         </div>
@@ -219,11 +219,12 @@
     const AUTH_USER = "Lauep2027", AUTH_PASS = "Lauep123";
     const CASES = [
       { id: "a_pcr", topic: "adult", kind: "pcr", subgroup: "adult", rescuers: 1, label: "Caso A1", title: "Colapso em avenida", context: "Homem de 58 anos cai imóvel próximo ao meio-fio." },
-      { id: "a_pr", topic: "adult", kind: "pr", subgroup: "adult", rescuers: 1, label: "Caso A2", title: "Intoxicação por sedativos", context: "Homem de 32 anos desacordado, sem respiração eficaz, com pulso." },
+      { id: "a_pr", topic: "adult", kind: "pr", subgroup: "adult", rescuers: 1, label: "Caso A2", title: "Intoxicação por sedativos", context: "Homem de 32 anos desacordado, sem respiração eficaz." },
       { id: "a_gest", topic: "adult", kind: "pcr", subgroup: "pregnant", rescuers: 2, label: "Caso A3", title: "Gestante (34 semanas)", context: "Gestante colapsa sem resposta na fila do posto de saúde." },
-      { id: "p_pcr_np", topic: "peds", kind: "pcr", subgroup: "child", rescuers: 1, unwitnessed: true, label: "Caso P1", title: "Criança — colapso não presenciado", context: "Criança de 6 anos encontrada inconsciente; 1 socorrista sem testemunhas." },
-      { id: "p_pr_inf", topic: "peds", kind: "pr", subgroup: "infant", rescuers: 1, label: "Caso P2", title: "Lactente em apneia", context: "Lactente de 5 meses sem respiração, pulso braquial > 60 bpm." },
-      { id: "p_pcr_inf", topic: "peds", kind: "pcr", subgroup: "infant", rescuers: 2, label: "Caso P3", title: "Lactente em PCR", context: "Lactente de 7 meses sem pulso braquial; 2 socorristas." },
+      { id: "p_pcr_np", topic: "peds", kind: "pcr", subgroup: "child", rescuers: 1, unwitnessed: true, label: "Caso P1", title: "Criança — não presenciado", context: "Criança de 6 anos encontrada inconsciente; 1 socorrista sem testemunhas." },
+      { id: "p_pcr_pres", topic: "peds", kind: "pcr", subgroup: "child", rescuers: 1, unwitnessed: false, label: "Caso P2", title: "Criança — presenciado", context: "Criança de 6 anos colapsa na sua frente; 1 socorrista." },
+      { id: "p_pr_inf", topic: "peds", kind: "pr", subgroup: "infant", rescuers: 1, unwitnessed: false, label: "Caso P3", title: "Lactente em apneia", context: "Lactente de 5 meses sem respiração, pulso braquial > 60 bpm." },
+      { id: "p_pcr_inf_np", topic: "peds", kind: "pcr", subgroup: "infant", rescuers: 1, unwitnessed: true, label: "Caso P4", title: "Lactente — não presenciado", context: "Lactente de 7 meses encontrado imóvel no berço; 1 socorrista." },
       { id: "o_gest", topic: "ovace", kind: "ovace", subgroup: "pregnant", rescuers: 1, label: "Caso O1", title: "OVACE em gestante", context: "Gestante de 32 semanas com tosse silenciosa e cianose." },
       { id: "o_inf", topic: "ovace", kind: "ovace", subgroup: "infant", rescuers: 1, label: "Caso O2", title: "OVACE em lactente", context: "Lactente de 8 meses sem choro e com cianose." },
       { id: "d_deep", topic: "ovace", kind: "drowning", subgroup: "adult", rescuers: 1, label: "Caso D1", title: "Afogamento em área profunda", context: "Vítima inconsciente com rosto na água; sem respiração." }
@@ -256,71 +257,147 @@
     }
 
     function buildStepsForCase(c) {
-      const base = { badge: "Segurança do local", revealsProtocol: null, anim: "check", animTitle: "3S", animDesc: "Avalie antes de agir.", text: "Qual é a primeira conduta?", correction: "Garantir segurança do local, paciente e EPIs (3S).", options: [
-        { text: "Garantir segurança do local, paciente e equipe", ok: true, fb: "Correto." },
-        { text: "Iniciar compressões sem avaliar", ok: false, fb: "Segurança vem primeiro." },
-        { text: "Varredura digital às cegas", ok: false, fb: "Contraindicado." },
-        { text: "Choque imediato", ok: false, fb: "Sem indicação." }
-      ]};
+      const isInfant = c.subgroup === "infant";
+      const isChild = c.subgroup === "child";
+      const isPregnant = c.subgroup === "pregnant";
+      const isPeds = isInfant || isChild;
+      const isUnwitnessedPeds1 = isPeds && c.rescuers === 1 && !!c.unwitnessed;
+
+      const step1Safety = {
+        badge: "1/4 • Segurança do local", revealsProtocol: null, anim: "check", animTitle: "Segurança", animDesc: "Avalie antes de agir.",
+        text: "Qual é a primeira conduta?",
+        correction: "1. Garantir segurança do local (e EPIs).",
+        options: [
+          { text: "Garantir segurança do local", ok: true, fb: "Correto." },
+          { text: "Checar responsividade", ok: false, fb: "Segurança do local vem primeiro." },
+          { text: "Solicitar SAMU 192 e DEA", ok: false, fb: "Avalie o local antes." },
+          { text: "Verificar sinais vitais", ok: false, fb: "Avalie o local antes." }
+        ]
+      };
+
+      const step2Resp = {
+        badge: "2/4 • Responsividade", revealsProtocol: null, anim: "check", animTitle: "Responsividade", animDesc: isInfant ? "Planta do pé (3x)." : "Ombros e voz.",
+        text: "Como checar responsividade neste caso?",
+        correction: isInfant ? "Estímulo tátil na região plantar do pé (3x) e voz." : "Estímulo tátil/verbal (ombros e voz).",
+        options: isInfant ? [
+          { text: "Checar responsividade (planta do pé 3x + voz)", ok: true, fb: "Correto." },
+          { text: "Sacudir o lactente", ok: false, fb: "Contraindicado." },
+          { text: "Solicitar SAMU 192 e DEA", ok: false, fb: "Ainda não checou responsividade." },
+          { text: "Verificar sinais vitais", ok: false, fb: "Cheque responsividade antes." }
+        ] : [
+          { text: "Checar responsividade (ombros e voz)", ok: true, fb: "Correto." },
+          { text: "Aplicar choque do DEA", ok: false, fb: "Sem indicação." },
+          { text: "Solicitar SAMU 192 e DEA", ok: false, fb: "Ainda não checou responsividade." },
+          { text: "Verificar sinais vitais", ok: false, fb: "Cheque responsividade antes." }
+        ]
+      };
+
+      const step3Call = {
+        badge: "3/4 • Acionamento", revealsProtocol: null, anim: "check", animTitle: "192 e DEA", animDesc: "Acione o suporte.",
+        text: "Qual a próxima conduta?",
+        correction: "3. Solicitar SAMU 192 e DEA.",
+        options: [
+          { text: "Solicitar SAMU 192 e DEA", ok: true, fb: "Correto." },
+          { text: "Garantir segurança do local", ok: false, fb: "Já realizado." },
+          { text: "Checar responsividade", ok: false, fb: "Já realizado." },
+          { text: "Colocar em decúbito lateral", ok: false, fb: "Acione 192 e DEA primeiro." }
+        ]
+      };
+
+      const pulseSite = isInfant ? "pulso braquial" : "pulso carotídeo";
+      const isPR = c.kind === "pr";
+      const step4Vitals = {
+        badge: "4/4 • Sinais vitais",
+        revealsProtocol: isPR ? "AB" : "CABD",
+        anim: "check", animTitle: "Sinais vitais (≤ 10 s)", animDesc: isInfant ? "Braquial." : "Carotídeo.",
+        text: isPR
+          ? `Verifique sinais vitais (respiração e ${pulseSite}, ≤ 10 s): sem respiração eficaz, pulso > 60 bpm. O que você identifica?`
+          : `Verifique sinais vitais (respiração e ${pulseSite}, ≤ 10 s): sem respiração eficaz, pulso ausente (ou < 60 bpm c/ hipoperfusão). O que você identifica?`,
+        correction: isPR ? "Parada respiratória → Protocolo AB." : "PCR → Protocolo CABD.",
+        options: isPR ? [
+          { text: "Verificar sinais vitais — Parada Respiratória (AB)", ok: true, fb: "Protocolo AB ativado." },
+          { text: "Verificar sinais vitais — PCR (CABD)", ok: false, fb: "Há pulso presente." },
+          { text: "Solicitar SAMU 192 e DEA", ok: false, fb: "Já realizado." },
+          { text: "Manobra de Heimlich", ok: false, fb: "Não há engasgo." }
+        ] : [
+          { text: "Verificar sinais vitais — PCR (CABD)", ok: true, fb: "Protocolo CABD ativado." },
+          { text: "Verificar sinais vitais — Parada Respiratória (AB)", ok: false, fb: "Sem pulso eficaz." },
+          { text: "Solicitar SAMU 192 e DEA", ok: false, fb: "Já realizado." },
+          { text: "Aguardar despertar", ok: false, fb: "Aja imediatamente." }
+        ]
+      };
 
       if (c.kind === "drowning") {
         return [
-          { badge: "Resgate aquático", revealsProtocol: "AB (Água)", anim: "check", animTitle: "Bombeiros 193", animDesc: "Rosto fora da água.", text: "Vítima inconsciente com rosto na água e sem respiração. Qual conduta na água?", correction: "Acionar Bombeiros (193), retirar rosto da água, abrir VA e aplicar 10 ventilações boca a boca ainda na água.", options: [
+          step1Safety,
+          step2Resp,
+          { badge: "3/4 • Resgate aquático", revealsProtocol: "AB (Água)", anim: "check", animTitle: "Bombeiros 193", animDesc: "Rosto fora da água.", text: "Vítima inconsciente com rosto na água e sem respiração. Qual conduta?", correction: "Acionar Bombeiros (193), abrir VA e aplicar 10 ventilações boca a boca ainda na água.", options: [
             { text: "Acionar 193, abrir VA e fazer 10 ventilações na água", ok: true, fb: "Correto." },
-            { text: "Compressões torácicas na água profunda", ok: false, fb: "Retire da água antes do SBV." },
-            { text: "Deixar rosto submerso até o 192", ok: false, fb: "Atraso letal." },
+            { text: "Compressões na água profunda", ok: false, fb: "Retire da água antes do SBV." },
+            { text: "Deixar submerso", ok: false, fb: "Atraso letal." },
             { text: "Varredura às cegas", ok: false, fb: "Contraindicado." }
           ]}
         ];
       }
 
       if (c.kind === "ovace") {
-        if (c.subgroup === "pregnant") {
-          return [base, { badge: "Manobra", revealsProtocol: "OVACE", anim: "check", animTitle: "Gestante", animDesc: "Região torácica.", text: "OVACE grave em gestante consciente: qual manobra?", correction: "Compressões na região torácica (evitar abdome) e acionar 192.", options: [
-            { text: "Compressões torácicas (1 ciclo 5/5 e 192)", ok: true, fb: "Correto." },
-            { text: "Heimlich abdominal", ok: false, fb: "Evite compressão abdominal na gestante." },
+        if (isPregnant) {
+          return [step1Safety, step2Resp, step3Call, { badge: "4/4 • Conduta OVACE", revealsProtocol: "OVACE", anim: "check", animTitle: "Gestante", animDesc: "Região torácica.", text: "OVACE grave em gestante: qual manobra?", correction: "Compressões na região torácica (evitar abdome) e ciclo 5/5.", options: [
+            { text: "Compressões torácicas (ciclo 5/5)", ok: true, fb: "Correto." },
+            { text: "Heimlich abdominal", ok: false, fb: "Evite abdome na gestante." },
             { text: "Varredura às cegas", ok: false, fb: "Contraindicado." },
             { text: "Água", ok: false, fb: "Risco de piora." }
           ]}];
         }
-        return [base, { badge: "Ciclo 5/5", revealsProtocol: "OVACE", anim: "check", animTitle: "Lactente (< 1a)", animDesc: "Decúbito ventral inclinado.", text: "Qual sequência de resgate no lactente?", correction: "Decúbito ventral inclinado com apoio em 'C': 5 tapas interescapulares + 5 compressões torácicas; após 1 ciclo, ligar para 192.", options: [
-          { text: "5 tapas costas + 5 compressões torácicas; ligar 192 após 1 ciclo", ok: true, fb: "Correto." },
+        return [step1Safety, step2Resp, step3Call, { badge: "4/4 • Conduta OVACE", revealsProtocol: "OVACE", anim: "check", animTitle: "Lactente", animDesc: "5/5.", text: "Qual sequência de resgate no lactente?", correction: "5 tapas interescapulares (decúbito ventral inclinado) + 5 compressões torácicas.", options: [
+          { text: "5 tapas costas + 5 compressões torácicas", ok: true, fb: "Correto." },
           { text: "Heimlich abdominal", ok: false, fb: "Proibido em lactentes." },
           { text: "Varredura às cegas", ok: false, fb: "Contraindicado." },
-          { text: "Esperar 10 min", ok: false, fb: "Aja imediatamente." }
+          { text: "Aguardar", ok: false, fb: "Aja imediatamente." }
         ]}];
       }
 
-      if (c.kind === "pr") {
-        return [base, { badge: "Identificação", revealsProtocol: "AB", anim: "check", animTitle: "Pulso > 60 bpm", animDesc: "Sem respiração.", text: "Sem respiração eficaz, pulso presente (> 60 bpm). Qual protocolo e ritmo?", correction: "Protocolo AB: 1 ventilação a cada 2–3 s em pediatria (5–6 s no adulto), técnica C-E, 1 s.", options: [
-          { text: "AB — 1 ventilação a cada 2–3 s (ped.) / 5–6 s (adulto)", ok: true, fb: "Correto." },
-          { text: "CABD — 30 compressões", ok: false, fb: "Há pulso presente." },
-          { text: "Choque do DEA", ok: false, fb: "Sem indicação." },
-          { text: "Ventilação contínua", ok: false, fb: "Evite hiperventilação." }
-        ]}];
+      if (isUnwitnessedPeds1) {
+        return [
+          step1Safety,
+          step2Resp,
+          { ...step4Vitals, badge: "3/4 • Sinais vitais (não presenciado)" },
+          { badge: "4/4 • 5 ciclos antes do 192", revealsProtocol: "CABD", anim: "cpr", animTitle: "5 ciclos CABD", animDesc: "Depois 192/DEA.", text: "Colapso pediátrico não presenciado (1 socorrista). Qual a conduta?", correction: "Realizar 5 ciclos de CABD antes de acionar 192/DEA[cite: 28].", options: [
+            { text: "5 ciclos de CABD e depois solicitar SAMU 192 e DEA", ok: true, fb: "Correto." },
+            { text: "Parar e ligar para 192 antes de comprimir", ok: false, fb: "No não presenciado (1 soc.), faça 5 ciclos antes[cite: 28]." },
+            { text: "Apenas AB", ok: false, fb: "Sem pulso exige CABD." },
+            { text: "Chocar sem DEA", ok: false, fb: "Inviável." }
+          ]}
+        ];
       }
 
-      return [
-        base,
-        { badge: "Colapso", revealsProtocol: "CABD", anim: "cpr", animTitle: "Sinais vitais", animDesc: "≤ 10 segundos.", text: c.unwitnessed ? "Colapso pediátrico NÃO presenciado (1 socorrista) e sem pulso. O que fazer antes de acionar 192?" : "Sem pulso (ou < 60 bpm com hipoperfusão em pediatria). Qual conduta?", correction: c.unwitnessed ? "Realizar 5 ciclos de CABD antes de acionar o SME/DEA." : "CABD: 2 cm acima do apêndice xifoide, 100–120/min, DEA (secar/epilar se preciso).", options: [
-          { text: c.unwitnessed ? "5 ciclos de CABD antes de ligar 192" : "CABD (100–120/min, 2 cm acima do xifoide, DEA)", ok: true, fb: "Correto." },
-          { text: "AB apenas", ok: false, fb: "Sem pulso exige compressões." },
-          { text: "Chocar com tórax molhado", ok: false, fb: "Seque antes." },
-          { text: "Aguardar despertar", ok: false, fb: "Aja imediatamente." }
-        ]}
-      ];
+      const tail = isPR
+        ? { badge: "5/5 • Ventilação AB", revealsProtocol: "AB", anim: "cpr", animTitle: "Ritmo AB", animDesc: isPeds ? "2–3 s." : "5–6 s.", text: "Frequência de ventilação de resgate?", correction: isPeds ? "1 ventilação a cada 2–3 s." : "1 ventilação a cada 5–6 s.", options: [
+            { text: isPeds ? "1 ventilação a cada 2–3 s" : "1 ventilação a cada 5–6 s", ok: true, fb: "Correto." },
+            { text: "30:2", ok: false, fb: "Há pulso presente." },
+            { text: "1 ventilação a cada 20 s", ok: false, fb: "Muito lento." },
+            { text: "Ventilação contínua", ok: false, fb: "Evite hiperventilação." }
+          ]}
+        : { badge: "5/5 • Execução CABD", revealsProtocol: "CABD", anim: "cpr", animTitle: "Ritmo CABD", animDesc: isPregnant ? "Desloc. uterino." : "100–120/min.", text: "Qual ritmo e cuidado aplicar?", correction: isPregnant ? "30:2 (ou 15:2 c/ 2 soc. em ped.) + deslocamento uterino à esquerda." : (isPeds && c.rescuers === 2 ? "15:2, 100–120/min." : "30:2, 100–120/min, 2 cm acima do xifoide."), options: [
+            { text: isPregnant ? "30:2 + deslocamento uterino à esquerda" : (isPeds && c.rescuers === 2 ? "15:2, 100–120/min" : "30:2, 100–120/min"), ok: true, fb: "Correto." },
+            { text: "Apenas AB", ok: false, fb: "Sem pulso exige CABD." },
+            { text: "5:1", ok: false, fb: "Desatualizado." },
+            { text: "Choque sem afastar", ok: false, fb: "Risco grave." }
+          ]};
+
+      return [step1Safety, step2Resp, step3Call, step4Vitals, tail];
     }
 
     function loadCase() { const c = state.queue[state.queueIndex]; state.currentCase = c; state.protocolIdentified = false; state.steps = buildStepsForCase(c); state.stepIndex = 0; state.wrong = 0; document.getElementById("simCaseLabel").textContent = `${c.label} — ${c.title}`; document.getElementById("simCaseContext").textContent = c.context; document.getElementById("simRunProgress").textContent = `${state.queueIndex + 1}/${state.queue.length}`; renderStep(); }
     function renderStep() { const s = state.steps[state.stepIndex]; state.wrong = 0; document.getElementById("simStepNum").textContent = `${state.stepIndex + 1}/${state.steps.length}`; document.getElementById("simProtoBadge").textContent = state.protocolIdentified || "A identificar"; document.getElementById("simStepBadge").textContent = s.badge; document.getElementById("simNarrative").textContent = s.text; document.getElementById("simAnimSvg").innerHTML = animSvg(s.anim); document.getElementById("simAnimTitle").textContent = s.animTitle; document.getElementById("simAnimDesc").textContent = s.animDesc; document.getElementById("simFeedback").className = "feedback-box"; const L = ["A", "B", "C", "D"]; document.getElementById("simOptions").innerHTML = s.options.map((o, i) => `<button class="opt-btn" type="button" onclick="pick(${i}, this)"><span class="opt-letter">${L[i]}</span><span>${o.text}</span></button>`).join(""); }
-    function pick(i, btn) { const s = state.steps[state.stepIndex], o = s.options[i], fb = document.getElementById("simFeedback"); if (!o.ok) { state.totalErrors++; state.wrong++; state.simSeconds += 10; state.stability = Math.max(0, state.stability - 15); document.getElementById("simStabilityText").textContent = state.stability + "%"; document.getElementById("simStabilityFill").style.width = state.stability + "%"; btn.classList.add("wrong-picked"); btn.disabled = true; fb.className = "feedback-box err"; fb.textContent = `Bloqueado — ${o.fb}`; sndErr(); state.log.push({ time: fmt(state.simSeconds), ok: false, step: `${state.currentCase.label} • ${s.badge}`, choice: o.text, correction: s.correction }); document.getElementById("simLogList").innerHTML = state.log.map(x => `<div class="log-item">[${x.time}] ✕ ${x.step}: ${x.choice}</div>`).join(""); return; } if (s.revealsProtocol) { state.protocolIdentified = s.revealsProtocol; document.getElementById("simProtoBadge").textContent = s.revealsProtocol; } if (state.wrong === 0) state.firstHits++; state.totalSteps++; btn.classList.add("correct-picked"); document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); fb.className = "feedback-box ok"; fb.textContent = o.fb; sndOk(); setTimeout(() => { if (state.stepIndex + 1 < state.steps.length) { state.stepIndex++; renderStep(); } else if (state.queueIndex + 1 < state.queue.length) { state.queueIndex++; loadCase(); } else finish(); }, 850); }
+    function pick(i, btn) { const s = state.steps[state.stepIndex], o = s.options[i], fb = document.getElementById("simFeedback"); if (!o.ok) { state.totalErrors++; state.wrong++; state.simSeconds += 10; state.stability = Math.max(0, state.stability - 15); document.getElementById("simStabilityText").textContent = state.stability + "%"; document.getElementById("simStabilityFill").style.width = state.stability + "%"; btn.classList.add("wrong-picked"); btn.disabled = true; fb.className = "feedback-box err"; fb.textContent = `Bloqueado — ${o.fb}`; sndErr(); state.log.push({ time: fmt(state.simSeconds), ok: false, step: `${state.currentCase.label} • ${s.badge}`, choice: o.text, correction: s.correction }); document.getElementById("simLogList").innerHTML = state.log.map(x => `<div class="log-item">[${x.time}] ✕ ${x.step}: ${x.choice}</div>`).join(""); return; } if (s.revealsProtocol) { state.protocolIdentified = s.revealsProtocol; document.getElementById("simProtoBadge").textContent = state.protocolIdentified; } if (state.wrong === 0) state.firstHits++; state.totalSteps++; btn.classList.add("correct-picked"); document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true); fb.className = "feedback-box ok"; fb.textContent = o.fb; sndOk(); setTimeout(() => { if (state.stepIndex + 1 < state.steps.length) { state.stepIndex++; renderStep(); } else if (state.queueIndex + 1 < state.queue.length) { state.queueIndex++; loadCase(); } else finish(); }, 850); }
     function confirmExitSim() { clearInterval(state.simTimerRef); showScreen("menu"); }
     function finish() { clearInterval(state.simTimerRef); document.getElementById("dbScore").textContent = (state.totalSteps ? Math.round((state.firstHits / state.totalSteps) * 100) : 0) + "%"; document.getElementById("dbTime").textContent = fmt(state.simSeconds); document.getElementById("dbStability").textContent = state.stability + "%"; document.getElementById("dbErrors").textContent = state.totalErrors; const list = state.log.length ? state.log : [{ time: fmt(state.simSeconds), ok: true, step: "Geral", choice: "Sem erros", correction: "Concluído na 1ª tentativa." }]; document.getElementById("dbTimeline").innerHTML = list.map(x => `<div class="timeline-item ${x.ok ? "ok" : ""}"><strong>[${x.time}] ${x.step}</strong><br>${x.choice}<div class="correction-box"><strong>Correção:</strong> ${x.correction}</div></div>`).join(""); showScreen("debrief"); }
     const GUIDE = {
-      adult: [{ q: "AB / CABD", a: "3S → Responsividade → 192 + DEA → Pulso carotídeo (≤10 s). PR: AB (5–6 s). PCR: CABD (30:2, 2 cm acima do xifoide, 100–120/min). Recuperação: decúbito lateral esquerdo." }],
-      peds: [{ q: "AHA/AAP 2025 & LAUEP", a: "Lactente (29d–1a, braquial) / Criança (1a–14a, carotídeo). PR: >60 bpm (2–3 s). PCR: <60 bpm c/ hipoperfusão (30:2 / 15:2). Não presenciado (1 soc.): 5 ciclos antes de 192." }],
-      ovace: [{ q: "5/5 & Casos Especiais", a: "1 ciclo 5/5 e depois 192 (autoengasgo: 192 primeiro). Gestante/obeso: região torácica. Lactente: decúbito ventral inclinado com apoio em 'C'." }],
-      drowning: [{ q: "Afogamento", a: "Acionar Bombeiros (193). Inconsciente sem respiração: 10 ventilações boca a boca ainda na água, retirar e iniciar SBV." }]
+      adult: [{ q: "4 passos iniciais", a: "1. Segurança do local → 2. Responsividade → 3. 192 e DEA → 4. Sinais vitais (carotídeo, ≤10 s). Depois AB ou CABD." }],
+      peds: [{ q: "Posição anatômica & colapso", a: "Lactente: planta do pé (3x) e pulso braquial. Criança: carotídeo. Não presenciado (1 soc.): sinais vitais + 5 ciclos CABD antes de 192/DEA[cite: 26, 28]." }],
+      ovace: [{ q: "5/5 & gestante", a: "Gestante: compressões torácicas (evitar abdome). Lactente: 5 tapas costas + 5 compressões torácicas." }],
+      drowning: [{ q: "Afogamento", a: "Bombeiros (193). Inconsciente sem respiração: 10 ventilações boca a boca na água, retirar e iniciar SBV[cite: 11, 12]." }]
     };
     function openGuide() { renderGuide("adult", document.querySelector(".tab-btn")); showScreen("guide"); }
     function renderGuide(t, el) { document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); if (el) el.classList.add("active"); document.getElementById("guideContent").innerHTML = GUIDE[t].map(x => `<div class="accordion-item open"><button class="accordion-head" type="button"><span>${x.q}</span></button><div class="accordion-body">${x.a}</div></div>`).join(""); }
