@@ -1,4 +1,4 @@
-index-v2.html
+index-v3.html
 100%
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -108,6 +108,15 @@ index-v2.html
     .row-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .row-actions .btn { flex: 1 1 180px; }
     .back-link { display: inline-flex; gap: 6px; background: transparent; border: 0; color: var(--muted); font-size: 13px; font-weight: 700; padding: 4px 0 12px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 60; padding: 16px; }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { width: 100%; max-width: 460px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+    .modal-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .modal-card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .report-preview { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #dcfce7; margin-bottom: 12px; white-space: pre-line; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-actions .btn { flex: 1 1 140px; padding: 11px 14px; font-size: 14px; }
     @media (min-width: 640px) { .entry-grid, .case-grid { grid-template-columns: repeat(2, 1fr); } .status-strip, .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
     @media (min-width: 1024px) { .case-grid { grid-template-columns: repeat(3, 1fr); } .sim-layout { grid-template-columns: 1.05fr 1fr; align-items: start; } .timeline-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
@@ -121,6 +130,7 @@ index-v2.html
           <div>SBV Pro &mdash; LAUEP<span class="brand-sub">Resumos LAUEP 2026 &bull; AHA/AAP 2025</span></div>
         </div>
         <div class="topbar-actions">
+          <button class="icon-btn" type="button" onclick="openReportModal()" title="Reportar erro"><span>🐞</span><span>Reportar erro</span></button>
           <button class="icon-btn" id="btnSound" type="button" onclick="toggleSound()"><span id="soundIcon">🔊</span><span id="soundLabel">Som</span></button>
           <button class="icon-btn" type="button" onclick="logout()">Sair</button>
         </div>
@@ -238,12 +248,25 @@ index-v2.html
         <div class="timeline-grid" id="dbTimeline"></div>
         <div class="row-actions">
           <button class="btn btn-green" type="button" onclick="startRandom10()">Nova Maratona (10)</button>
+          <button class="btn btn-secondary" type="button" onclick="openReportModal()">🐞 Reportar erro</button>
           <button class="btn btn-secondary" type="button" onclick="showScreen('menu')">Entrada</button>
         </div>
       </section>
     </main>
   </div>
 
+  <div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
+    <div class="modal-card">
+      <h3>🐞 Reportar erro</h3>
+      <p>Copiamos os dados de onde você está para facilitar o preenchimento no Google Forms.</p>
+      <div class="report-preview" id="reportPreview"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" onclick="copyReportContext()" id="copyReportBtn">Copiar dados</button>
+        <a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSf608cVKPdNJNCOcCpX7rKepYKLnhiSOQNv2bb4_9qwZNE2xA/viewform" target="_blank" rel="noopener noreferrer" onclick="copyReportContext()">Abrir Formulário</a>
+        <button class="btn btn-secondary" type="button" onclick="closeReportModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
   <script>
     const AUTH_USER = "Lauep2027", AUTH_PASS = "Lauep123";
 
@@ -841,10 +864,40 @@ index-v2.html
       if (el) el.classList.add("active");
       document.getElementById("guideContent").innerHTML = GUIDE[t].map(x => `<div class="accordion-item open"><button class="accordion-head" type="button" onclick="this.parentElement.classList.toggle('open')"><span>${x.q}</span><span>▾</span></button><div class="accordion-body">${x.a}</div></div>`).join("");
     }
+
+    const REPORT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf608cVKPdNJNCOcCpX7rKepYKLnhiSOQNv2bb4_9qwZNE2xA/viewform";
+    let lastReportText = "";
+    function openReportModal() {
+      const activeScreen = document.querySelector(".screen.active");
+      const screenId = activeScreen ? activeScreen.id.replace("screen-", "") : "geral";
+      let info = `Tela: ${screenId}`;
+      if (state.currentCase && (screenId === "sim" || screenId === "debrief")) {
+        const s = state.steps[state.stepIndex];
+        info = `Módulo: ${state.currentCase.topic.toUpperCase()}\nCaso: ${state.currentCase.label} — ${state.currentCase.title}`;
+        if (screenId === "sim" && s) {
+          info += `\nPasso: ${state.stepIndex + 1}/${state.steps.length} (${s.badge})`;
+        }
+        if (state.protocolIdentified) info += `\nProtocolo: ${state.protocolIdentified}`;
+      }
+      lastReportText = info;
+      document.getElementById("reportPreview").textContent = info;
+      document.getElementById("copyReportBtn").textContent = "Copiar dados";
+      document.getElementById("reportModal").classList.add("open");
+    }
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.remove("open");
+    }
+    function copyReportContext() {
+      if (navigator.clipboard && lastReportText) {
+        navigator.clipboard.writeText(lastReportText).then(() => {
+          document.getElementById("copyReportBtn").textContent = "Copiado!";
+        }).catch(() => {});
+      }
+    }
     const fmt = n => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
     if (sessionStorage.getItem("sbv_auth") === "1") { document.getElementById("topbar").style.display = "block"; showScreen("menu"); }
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   </script>
 </body>
 </html>
-Exibindo index-v2.html…
+Exibindo index-v3.html…
