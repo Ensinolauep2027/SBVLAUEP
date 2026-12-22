@@ -66,6 +66,7 @@ index.html
     .stat-pill { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .stat-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-val.timer-warn { color: #fca5a5; animation: pulseBeat 0.8s infinite ease-in-out; }
     .stability-wrap { margin-bottom: 14px; }
     .stability-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
     .stability-bar { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
@@ -194,7 +195,7 @@ index.html
         <div class="sim-layout">
           <div class="card">
             <div class="status-strip">
-              <div class="stat-pill"><div class="stat-label">Tempo</div><div class="stat-val" id="simTime">00:00</div></div>
+              <div class="stat-pill"><div class="stat-label">Tempo restante</div><div class="stat-val" id="simTime">02:00</div></div>
               <div class="stat-pill"><div class="stat-label">Passo</div><div class="stat-val" id="simStepNum">1/5</div></div>
               <div class="stat-pill"><div class="stat-label">Protocolo</div><div class="stat-val" id="simProtoBadge">A identificar</div></div>
               <div class="stat-pill"><div class="stat-label">Caso</div><div class="stat-val" id="simRunProgress">1/1</div></div>
@@ -288,7 +289,8 @@ index.html
       { id: "d8", topic: "drowning", drownType: "unconscious_resp", label: "Caso D8", title: "Inconsciente com respiração", context: "Vítima inconsciente é retirada com o rosto da água e apresenta respiração presente." }
     ];
 
-    const state = { queue: [], queueIndex: 0, currentCase: null, protocolIdentified: false, soundOn: true, steps: [], stepIndex: 0, wrong: 0, totalErrors: 0, firstHits: 0, totalSteps: 0, simSeconds: 0, simTimerRef: null, stability: 100, log: [] };
+    const CASE_TIME_LIMIT = { adult: 120, peds: 120, ovace: 60, drowning: 60 };
+    const state = { queue: [], queueIndex: 0, currentCase: null, protocolIdentified: false, soundOn: true, steps: [], stepIndex: 0, wrong: 0, totalErrors: 0, firstHits: 0, totalSteps: 0, simSeconds: 0, caseTimeLeft: 120, simTimerRef: null, stability: 100, log: [] };
     let audioCtx = null;
     function getAudioCtx() { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {}); return audioCtx; }
     function playTone(f, d = 0.09, t = "sine", g = 0.9) { if (!state.soundOn) return; const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime, o = ctx.createOscillator(), gn = ctx.createGain(); o.type = t; o.frequency.setValueAtTime(f, now); gn.gain.setValueAtTime(0.001, now); gn.gain.linearRampToValueAtTime(g, now + 0.01); gn.gain.exponentialRampToValueAtTime(0.001, now + d); o.connect(gn); gn.connect(ctx.destination); o.start(now); o.stop(now + d + 0.02); }
@@ -327,14 +329,49 @@ index.html
       state.queue = q; state.queueIndex = 0; state.totalErrors = 0; state.firstHits = 0; state.totalSteps = 0;
       state.simSeconds = 0; state.stability = 100; state.log = [];
       clearInterval(state.simTimerRef);
-      state.simTimerRef = setInterval(() => { state.simSeconds++; document.getElementById("simTime").textContent = fmt(state.simSeconds); }, 1000);
       loadCase();
+      state.simTimerRef = setInterval(() => {
+        state.simSeconds++;
+        state.caseTimeLeft = Math.max(0, state.caseTimeLeft - 1);
+        const tEl = document.getElementById("simTime");
+        tEl.textContent = fmt(state.caseTimeLeft);
+        tEl.classList.toggle("timer-warn", state.caseTimeLeft <= 15);
+        if (state.caseTimeLeft === 0) {
+          handleTimeout();
+        }
+      }, 1000);
       showScreen("sim");
+    }
+    function handleTimeout() {
+      sndErr();
+      state.totalErrors++;
+      state.stability = Math.max(0, state.stability - 20);
+      document.getElementById("simStabilityText").textContent = state.stability + "%";
+      document.getElementById("simStabilityFill").style.width = state.stability + "%";
+      const s = state.steps[state.stepIndex];
+      state.log.push({ time: fmt(state.simSeconds), ok: false, step: `${state.currentCase.label} • Tempo esgotado`, choice: "Não concluído dentro do tempo máximo", correction: s ? s.correction : "Agir dentro do limite de tempo do caso." });
+      document.getElementById("simLogList").innerHTML = state.log.map(x => `<div class="log-item">[${x.time}] ✕ ${x.step}: ${x.choice}</div>`).join("");
+      if (state.queueIndex + 1 < state.queue.length) {
+        state.queueIndex++;
+        loadCase();
+      } else {
+        finish();
+      }
     }
 
     function animSvg(k) {
-      if (k === "cpr") return `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="36" width="48" height="16" rx="8" fill="#1e372c" stroke="#b7cbc1" stroke-width="2"/><g class="anim-hands"><rect x="20" y="18" width="24" height="12" rx="5" fill="#c81d25"/></g></svg>`;
-      return `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#146c36" stroke="#f8fafc" stroke-width="2"/><path class="anim-heart" d="M16 34 H25 L29 22 L35 44 L39 34 H48" fill="none" stroke="#f8fafc" stroke-width="3"/></svg>`;
+      return `<svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="21" fill="#146c36" fill-opacity="0.22" stroke="#7ee2a8" stroke-width="2"/><path class="anim-heart" d="M13 29 H21 L25 18 L30 39 L34 29 H43" fill="none" stroke="#7ee2a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    function getNeutralStatus(s, c) {
+      const b = (s.badge || "").toLowerCase();
+      if (b.includes("segurança")) return { title: "Cena em avaliação", desc: "Aguardando checagem inicial." };
+      if (b.includes("responsividade")) return { title: "Vítima imóvel", desc: "Ainda sem avaliação de resposta." };
+      if (b.includes("acionamento")) return { title: "Sem resposta", desc: "Aguardando acionamento do suporte." };
+      if (b.includes("sinais vitais")) return { title: "Avaliação primária", desc: "Verificando respiração e pulso." };
+      if (b.includes("rce") || b.includes("desfecho")) return { title: "Sinais de retorno", desc: "Avalie a conduta pós-evento." };
+      if (c.topic === "ovace") return { title: "Atendimento de engasgo", desc: "Aguardando decisão clínica." };
+      if (c.topic === "drowning") return { title: "Atendimento aquático", desc: "Aguardando decisão clínica." };
+      return { title: "Atendimento em andamento", desc: "Escolha a conduta adequada." };
     }
 
     function buildAdultSteps(c) {
@@ -714,6 +751,8 @@ index.html
     function loadCase() {
       const c = state.queue[state.queueIndex];
       state.currentCase = c; state.protocolIdentified = false; state.steps = buildStepsForCase(c); state.stepIndex = 0; state.wrong = 0;
+      state.caseTimeLeft = CASE_TIME_LIMIT[c.topic] || 90;
+      const tEl = document.getElementById("simTime"); tEl.textContent = fmt(state.caseTimeLeft); tEl.classList.remove("timer-warn");
       document.getElementById("simCaseLabel").textContent = `${c.label} — ${c.title}`;
       document.getElementById("simCaseContext").textContent = c.context;
       document.getElementById("simRunProgress").textContent = `${state.queueIndex + 1}/${state.queue.length}`;
@@ -727,8 +766,9 @@ index.html
       document.getElementById("simStepBadge").textContent = s.badge;
       document.getElementById("simNarrative").textContent = s.text;
       document.getElementById("simAnimSvg").innerHTML = animSvg(s.anim);
-      document.getElementById("simAnimTitle").textContent = s.animTitle;
-      document.getElementById("simAnimDesc").textContent = s.animDesc;
+      const st = getNeutralStatus(s, state.currentCase);
+      document.getElementById("simAnimTitle").textContent = st.title;
+      document.getElementById("simAnimDesc").textContent = st.desc;
       document.getElementById("simFeedback").className = "feedback-box";
       const L = ["A", "B", "C", "D"];
       document.getElementById("simOptions").innerHTML = s.options.map((o, i) => `<button class="opt-btn" type="button" onclick="pick(${i}, this)"><span class="opt-letter">${L[i]}</span><span>${o.text}</span></button>`).join("");
@@ -737,7 +777,7 @@ index.html
     function pick(i, btn) {
       const s = state.steps[state.stepIndex], o = s.options[i], fb = document.getElementById("simFeedback");
       if (!o.ok) {
-        state.totalErrors++; state.wrong++; state.simSeconds += 10; state.stability = Math.max(0, state.stability - 15);
+        state.totalErrors++; state.wrong++; state.simSeconds += 10; state.caseTimeLeft = Math.max(0, state.caseTimeLeft - 10); document.getElementById("simTime").textContent = fmt(state.caseTimeLeft); document.getElementById("simTime").classList.toggle("timer-warn", state.caseTimeLeft <= 15); state.stability = Math.max(0, state.stability - 15);
         document.getElementById("simStabilityText").textContent = state.stability + "%";
         document.getElementById("simStabilityFill").style.width = state.stability + "%";
         btn.classList.add("wrong-picked"); btn.disabled = true; fb.className = "feedback-box err"; fb.textContent = `Bloqueado — ${o.fb}`; sndErr();
