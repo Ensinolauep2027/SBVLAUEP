@@ -1,4 +1,4 @@
-index.html
+index-v2.html
 100%
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -290,7 +290,7 @@ index.html
     ];
 
     const CASE_TIME_LIMIT = { adult: 120, peds: 120, ovace: 60, drowning: 60 };
-    const state = { queue: [], queueIndex: 0, currentCase: null, protocolIdentified: false, soundOn: true, steps: [], stepIndex: 0, wrong: 0, totalErrors: 0, firstHits: 0, totalSteps: 0, simSeconds: 0, caseTimeLeft: 120, simTimerRef: null, stability: 100, log: [] };
+    const state = { queue: [], queueIndex: 0, currentCase: null, protocolIdentified: false, soundOn: true, steps: [], stepIndex: 0, wrong: 0, totalErrors: 0, firstHits: 0, totalSteps: 0, simSeconds: 0, caseTimeLeft: 120, timeouts: 0, simTimerRef: null, stability: 100, log: [] };
     let audioCtx = null;
     function getAudioCtx() { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {}); return audioCtx; }
     function playTone(f, d = 0.09, t = "sine", g = 0.9) { if (!state.soundOn) return; const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime, o = ctx.createOscillator(), gn = ctx.createGain(); o.type = t; o.frequency.setValueAtTime(f, now); gn.gain.setValueAtTime(0.001, now); gn.gain.linearRampToValueAtTime(g, now + 0.01); gn.gain.exponentialRampToValueAtTime(0.001, now + d); o.connect(gn); gn.connect(ctx.destination); o.start(now); o.stop(now + d + 0.02); }
@@ -327,7 +327,7 @@ index.html
     function startQueue(q) {
       getAudioCtx();
       state.queue = q; state.queueIndex = 0; state.totalErrors = 0; state.firstHits = 0; state.totalSteps = 0;
-      state.simSeconds = 0; state.stability = 100; state.log = [];
+      state.simSeconds = 0; state.timeouts = 0; state.stability = 100; state.log = [];
       clearInterval(state.simTimerRef);
       loadCase();
       state.simTimerRef = setInterval(() => {
@@ -345,6 +345,7 @@ index.html
     function handleTimeout() {
       sndErr();
       state.totalErrors++;
+      state.timeouts++;
       state.stability = Math.max(0, state.stability - 20);
       document.getElementById("simStabilityText").textContent = state.stability + "%";
       document.getElementById("simStabilityFill").style.width = state.stability + "%";
@@ -413,7 +414,7 @@ index.html
       const s4 = {
         badge: "4 • Sinais vitais & Protocolo", revealsProtocol: isPR ? "AB" : "CABD", anim: "check", animTitle: "Carotídeo + respiração", animDesc: "≤ 10 segundos.",
         text: isPR
-          ? "Ao checar pulso carotídeo e respiração (≤ 10 s): sem respiração eficaz, pulso carotídeo presente. Qual protocolo identificar?"
+          ? "Ao checar pulso carotídeo e respiração (≤ 10 s): sem respiração eficaz (ou apenas gasping), pulso carotídeo presente. Qual protocolo identificar?"
           : "Ao checar pulso carotídeo e respiração (≤ 10 s): respiração ausente/gasping e pulso carotídeo ausente. Qual protocolo identificar?",
         correction: isPR ? "Parada respiratória → Protocolo AB." : "Parada cardiorrespiratória → Protocolo CABD.",
         options: isPR ? [
@@ -625,7 +626,7 @@ index.html
           text: "No AB pediátrico, qual é a frequência de ventilação de resgate?",
           correction: "1 ventilação a cada 2–3 segundos por 2 minutos (máscara/AMBU, ou boca a boca no lactente; técnica C-E; duração 1 s) e checagem após 2 min.",
           options: [
-            { text: "1 ventilação a cada 2–3 s por 2 min (técnica C-E, 1 s)", ok: true, fb: "Correto." },
+            { text: "1 ventilação a cada 2–3 s por 2 min (máscara/AMBU C-E ou boca a boca no lactente, 1 s)", ok: true, fb: "Correto." },
             { text: "1 ventilação a cada 5–6 s", ok: false, fb: "Essa frequência é do adulto." },
             { text: "30:2", ok: false, fb: "Há pulso > 60 bpm (AB)." },
             { text: "1 ventilação a cada 15 s", ok: false, fb: "Muito lento; hipóxia é a principal causa em crianças." }
@@ -705,7 +706,8 @@ index.html
           { badge: "2/2 • Socorrista sozinho", revealsProtocol: "OVACE", anim: "cpr", animTitle: "Método 5/5", animDesc: "Depois 192.", text: "Você está sozinho. Qual a ordem correta?", correction: "Iniciar 1 ciclo de 5/5 (5 tapas nas costas + 5 manobras de Heimlich) e após 1 ciclo ligar para o 192.", options: [{ text: "Fazer 1 ciclo de 5/5 (5 tapas costas + 5 Heimlich) e depois ligar 192", ok: true, fb: "Correto." }, { text: "Aguardar a vítima perder a consciência", ok: false, fb: "Aja imediatamente." }, { text: "Oferecer água", ok: false, fb: "Pode piorar a obstrução." }, { text: "Apenas estimular a tosse", ok: false, fb: "Não há tosse eficaz." }] }
         ],
         adult_team: [
-          { badge: "1/2 • Método de ação", revealsProtocol: "OVACE", anim: "check", animTitle: "Acompanhado", animDesc: "Delegar funções.", text: "Você está acompanhado diante de OVACE total em criança > 1 ano. Como agir?", correction: "Delegar funções: um liga para o 192 e o outro inicia o ciclo 5/5 (5 tapas costas + 5 Heimlich).", options: [{ text: "Delegar: ligar para o 192 e iniciar ciclo 5/5", ok: true, fb: "Correto." }, { text: "Ambos saem para ligar antes de agir", ok: false, fb: "Delegue para agir imediatamente." }, { text: "Apenas observar", ok: false, fb: "OVACE total exige intervenção imediata." }, { text: "Iniciar compressões de RCP agora", ok: false, fb: "A vítima está consciente." }] }
+          { badge: "1/2 • Método de ação", revealsProtocol: "OVACE", anim: "check", animTitle: "Acompanhado", animDesc: "Delegar funções.", text: "Você está acompanhado diante de OVACE total em criança > 1 ano. Como agir?", correction: "Delegar funções: um liga para o 192 e o outro inicia o ciclo 5/5 (5 tapas costas + 5 Heimlich).", options: [{ text: "Delegar: ligar para o 192 e iniciar ciclo 5/5", ok: true, fb: "Correto." }, { text: "Ambos saem para ligar antes de agir", ok: false, fb: "Delegue para agir imediatamente." }, { text: "Apenas observar", ok: false, fb: "OVACE total exige intervenção imediata." }, { text: "Iniciar compressões de RCP agora", ok: false, fb: "A vítima está consciente." }] },
+          { badge: "2/2 • Manobras 5/5", revealsProtocol: "OVACE", anim: "cpr", animTitle: "5/5", animDesc: "Adulto/criança > 1 ano.", text: "Qual é a sequência do método 5 e 5 para adultos e crianças maiores de 1 ano?", correction: "5 tapas nas costas + 5 manobras de Heimlich.", options: [{ text: "5 tapas nas costas + 5 manobras de Heimlich", ok: true, fb: "Correto." }, { text: "5 tapas interescapulares + 5 compressões torácicas (braço)", ok: false, fb: "Essa técnica é para lactentes (< 1 ano)." }, { text: "Apenas estimular a tosse", ok: false, fb: "Na OVACE total não há fluxo de ar." }, { text: "Compressões torácicas contínuas", ok: false, fb: "Apenas se evoluir para inconsciência/PCR." }] }
         ],
         infant: [
           { badge: "1/2 • Posicionamento", revealsProtocol: "OVACE", anim: "check", animTitle: "Lactente < 1 ano", animDesc: "Mão em C.", text: "Como posicionar o lactente (< 1 ano) para os 5 tapas?", correction: "Decúbito ventral no braço não dominante inclinado, segurando o bebê com a mão em formato de \"C\"; 5 tapas entre as escápulas com a região hipotenar.", options: [{ text: "Decúbito ventral no braço não dominante inclinado, mão em \"C\" + 5 tapas entre as escápulas (hipotenar)", ok: true, fb: "Correto." }, { text: "Manobra de Heimlich abdominal em pé", ok: false, fb: "Proibido em lactentes." }, { text: "Deitar reto e dar tapas na barriga", ok: false, fb: "Incorreto." }, { text: "Sacudir pelas pernas", ok: false, fb: "Contraindicado." }] },
@@ -771,7 +773,8 @@ index.html
       document.getElementById("simAnimDesc").textContent = st.desc;
       document.getElementById("simFeedback").className = "feedback-box";
       const L = ["A", "B", "C", "D"];
-      document.getElementById("simOptions").innerHTML = s.options.map((o, i) => `<button class="opt-btn" type="button" onclick="pick(${i}, this)"><span class="opt-letter">${L[i]}</span><span>${o.text}</span></button>`).join("");
+      const shuffled = s.options.map((o, origIdx) => ({ o, origIdx })).sort(() => Math.random() - 0.5);
+      document.getElementById("simOptions").innerHTML = shuffled.map((item, pos) => `<button class="opt-btn" type="button" onclick="pick(${item.origIdx}, this)"><span class="opt-letter">${L[pos]}</span><span>${item.o.text}</span></button>`).join("");
     }
 
     function pick(i, btn) {
@@ -796,10 +799,11 @@ index.html
       }, 850);
     }
 
-    function confirmExitSim() { clearInterval(state.simTimerRef); showScreen("menu"); }
+    function confirmExitSim() { if (confirm("Deseja realmente encerrar o atendimento atual? O progresso desta sessão será perdido.")) { clearInterval(state.simTimerRef); showScreen("menu"); } }
     function finish() {
       clearInterval(state.simTimerRef);
-      document.getElementById("dbSubtitle").textContent = `Sessão concluída (${state.queue.length} caso(s)).`;
+      const completed = Math.max(0, state.queue.length - state.timeouts);
+      document.getElementById("dbSubtitle").textContent = `Sessão concluída: ${completed}/${state.queue.length} caso(s) dentro do tempo (${state.timeouts} por tempo esgotado).`;
       document.getElementById("dbScore").textContent = (state.totalSteps ? Math.round((state.firstHits / state.totalSteps) * 100) : 0) + "%";
       document.getElementById("dbTime").textContent = fmt(state.simSeconds);
       document.getElementById("dbStability").textContent = state.stability + "%";
@@ -843,4 +847,4 @@ index.html
   </script>
 </body>
 </html>
-Exibindo index.html…
+Exibindo index-v2.html…
